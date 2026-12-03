@@ -7,10 +7,10 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Orbitron:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
         body {
-            font-family: 'Space Mono', monospace;
+            font-family: 'DM Sans', sans-serif;
             scroll-behavior: smooth;
             color: #e2e8f0;
             background-color: #0f172a;
@@ -18,7 +18,7 @@
         }
 
         h1, h2, h3, h4 {
-            font-family: 'Orbitron', sans-serif;
+            font-family: 'DM Serif Display', serif;
         }
 
         /* Space Background */
@@ -186,7 +186,7 @@
         .section-kicker { color:#94a3b8; font-size:.68rem; letter-spacing:.24em; text-align:center; margin-bottom:.85rem; }
         .project-card { border-color:rgba(148,163,184,.16); transition:transform .25s ease,border-color .25s ease,background .25s ease; }
         .project-card:hover { transform:translateY(-4px); border-color:rgba(56,189,248,.48); background:rgba(15,23,42,.86); }
-        .project-index { color:#67e8f9; font:700 .68rem 'Space Mono',monospace; letter-spacing:.12em; }
+        .project-index { color:#67e8f9; font:600 .68rem 'IBM Plex Mono',monospace; letter-spacing:.12em; }
         .project-outcome { color:#a5f3fc; font-size:.82rem; line-height:1.6; }
         .project-tag { border:1px solid rgba(56,189,248,.22); background:rgba(56,189,248,.08); color:#bae6fd; padding:.32rem .65rem; border-radius:999px; font-size:.72rem; }
         .stat-chip { display:inline-flex; align-items:center; padding:.55rem .8rem; border:1px solid rgba(148,163,184,.2); border-radius:999px; color:#cbd5e1; font-size:.78rem; }
@@ -199,10 +199,42 @@
         .guest-note { border-left:2px solid rgba(34,211,238,.5); padding:.1rem 0 .1rem .9rem; }
         @media (prefers-reduced-motion:reduce) { .project-card,.like-button,.guest-submit { transition:none; } }
 
+
+        :root { color-scheme:dark; --accent:#67e8f9; }
+        html { scroll-padding-top:5.5rem; }
+        body { font-family:'DM Sans',sans-serif; color:#e7edf5; background:#0b1220; line-height:1.7; }
+        h1,h2,h3,h4 { font-family:'DM Serif Display',serif; letter-spacing:-.025em; font-weight:400; }
+        .space-bg { background:radial-gradient(ellipse at 72% 8%,#17334a 0%,#101d30 34%,#0b1220 78%); }
+        .stars { opacity:.26; }
+        .glass-nav { background:rgba(10,18,31,.86); border-bottom:1px solid rgba(148,163,184,.13); backdrop-filter:blur(18px); }
+        .glass-card,.music-player { background:linear-gradient(145deg,rgba(23,39,58,.84),rgba(13,24,39,.78)); border:1px solid rgba(148,163,184,.16); box-shadow:0 18px 50px rgba(0,0,0,.12); backdrop-filter:blur(12px); }
+        .nav-link { font-size:.9rem; color:#c4d0dd; }
+        .nav-link::after { background:#67e8f9; height:2px; }
+        .nav-link[aria-current="location"] { color:#67e8f9; }
+        section { scroll-margin-top:5rem; }
+        section > div > h2 { letter-spacing:-.035em; text-transform:none; font-size:clamp(2rem,4vw,2.65rem); }
+        .section-kicker { font-family:'IBM Plex Mono',monospace; color:#94a3b8; }
+        .project-card,.glass-card { border-radius:1.15rem; }
+        .project-card:hover { transform:translateY(-5px); border-color:rgba(103,232,249,.42); }
+        .skill-badge { border-color:rgba(103,232,249,.2); background:rgba(103,232,249,.07); }
+        .skill-badge:hover { background:rgba(103,232,249,.15); }
+        .project-tag,.stat-chip { font-family:'IBM Plex Mono',monospace; }
+        #reading-progress { position:fixed; z-index:100; inset:0 auto auto 0; height:3px; width:0; background:linear-gradient(90deg,#67e8f9,#f0ab83); box-shadow:0 0 12px rgba(103,232,249,.4); }
+        #home h1 { font-family:'DM Sans',sans-serif; font-weight:700; letter-spacing:-.055em; line-height:1.08; }
+        #home h2 { font-family:'DM Serif Display',serif; }
+        #home p { max-width:36rem; color:#bdc9d7; line-height:1.85; }
+        #home img { border-color:rgba(148,163,184,.28); box-shadow:0 25px 70px rgba(0,0,0,.28); }
+        footer { background:rgba(7,14,25,.88)!important; border-color:rgba(148,163,184,.13)!important; }
+        a:focus-visible,button:focus-visible { outline:2px solid #67e8f9; outline-offset:4px; }
+        ::selection { color:#07111d; background:#a5f3fc; }
+        @media(max-width:767px) { .glass-nav .text-xl{font-size:1rem} #home{padding-top:7rem} #home h1{font-size:clamp(2.35rem,10vw,3.5rem)} section.py-16{padding-top:3.5rem;padding-bottom:3.5rem} .glass-card{padding:1.35rem} }
+        @media(prefers-reduced-motion:reduce) { *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
+
     </style>
 </head>
 <body>
     <!-- Space Background -->
+    <div id="reading-progress" aria-hidden="true"></div>
     <div class="space-bg">
         <div class="stars"></div>
         <div class="meteor" style="top: 50px; left: -100px; animation-delay: 1s;"></div>
@@ -223,7 +255,6 @@
                     <a href="#about" class="nav-link text-gray-300 hover:text-cyan-400 transition">About</a>
                     <a href="#experience" class="nav-link text-gray-300 hover:text-cyan-400 transition">Experience</a>
                     <a href="#projects" class="nav-link text-gray-300 hover:text-cyan-400 transition">Projects</a>
-                    <a href="#guestbook" class="nav-link text-gray-300 hover:text-cyan-400 transition">Guestbook</a>
                     <a href="#education" class="nav-link text-gray-300 hover:text-cyan-400 transition">Education</a>
                     <a href="#licenses" class="nav-link text-gray-300 hover:text-cyan-400 transition">Licenses</a>
                     <a href="#skills" class="nav-link text-gray-300 hover:text-cyan-400 transition">Skills</a>
@@ -245,7 +276,6 @@
                 <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">About</a>
                 <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Experience</a>
                 <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Projects</a>
-                <a href="#guestbook" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Guestbook</a>
                 <a href="#education" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Education</a>
                 <a href="#licenses" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Licenses & certifications</a>
                 <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Skills</a>
@@ -969,52 +999,6 @@ environment to deploy their services.</p>
 
     <!-- Music Section -->
 
-    <!-- Lightweight guestbook and engagement -->
-    <section id="guestbook" class="py-16 relative">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="section-kicker">LEAVE A NOTE IF SOMETHING RESONATES</div>
-            <h2 class="text-3xl font-bold text-center mb-4 text-cyan-400">THE GUESTBOOK</h2>
-            <p class="text-gray-400 text-center max-w-2xl mx-auto mb-10">Thanks for stopping by. If you found something useful or want to exchange ideas, leave a note.</p>
-            <div class="grid md:grid-cols-5 gap-6">
-                <div class="md:col-span-2 glass-card p-7 rounded-xl">
-                    <h3 class="text-xl font-semibold mb-3">A small hello goes a long way.</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6">This is a personal corner of the internet. No account needed — comments are reviewed before appearing publicly, and I receive an email when someone leaves a note.</p>
-                    <div class="flex flex-wrap gap-3">
-                        <div class="stat-chip"><i class="far fa-eye mr-2"></i><span id="view-count">—</span><span class="ml-1">visits</span></div>
-                        <div class="stat-chip"><i class="far fa-heart mr-2"></i><span id="like-count">—</span><span class="ml-1">likes</span></div>
-                    </div>
-                    <button id="like-button" type="button" class="like-button mt-6"><i class="far fa-heart mr-2"></i><span>Leave a like</span></button>
-                    <p id="engagement-status" class="text-xs text-gray-500 mt-3" aria-live="polite">A quiet counter, no invasive visitor fingerprinting.</p>
-                </div>
-                <div class="md:col-span-3 glass-card p-7 rounded-xl">
-                    <h3 class="text-xl font-semibold mb-5">Write in the guestbook</h3>
-                    <form id="guestbook-form" class="space-y-4">
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <label class="block text-sm text-gray-300">Your name
-                                <input id="guest-name" name="name" maxlength="60" required class="guest-input mt-2" placeholder="How should I call you?">
-                            </label>
-                            <label class="block text-sm text-gray-300">Email <span class="text-gray-500">(optional, never shown)</span>
-                                <input id="guest-email" name="email" type="email" maxlength="120" class="guest-input mt-2" placeholder="you@example.com">
-                            </label>
-                        </div>
-                        <label class="block text-sm text-gray-300">Your message
-                            <textarea id="guest-message" name="message" maxlength="1000" rows="4" required class="guest-input mt-2" placeholder="A thought, a question, or just hello..."></textarea>
-                        </label>
-                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                            <p class="text-xs text-gray-500">Messages are held for review before appearing on this page.</p>
-                            <button id="guest-submit" type="submit" class="guest-submit">Send a note <i class="fas fa-arrow-right ml-2"></i></button>
-                        </div>
-                        <p id="guestbook-status" class="text-sm text-cyan-300" aria-live="polite"></p>
-                    </form>
-                    <div class="border-t border-slate-700/70 mt-7 pt-6">
-                        <h4 class="text-sm uppercase tracking-widest text-gray-400 mb-4">Notes from visitors</h4>
-                        <div id="guestbook-comments" class="space-y-4"><p class="text-sm text-gray-500">No notes yet. You could be the first.</p></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <section id="music" class="py-16 relative">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-3xl font-bold text-center mb-12 text-cyan-400 animate-fade-in">SOUNDTRACK</h2>
@@ -1025,7 +1009,7 @@ environment to deploy their services.</p>
                         <div class="w-48 h-48 rounded-xl overflow-hidden shadow-lg">
                             <img src="assets/images/astronaut-playmusic.png"
                                  alt="Music Cover"
-                                 class="w-120 h-120 md:w-100 md:h-100 rounded-full object-cover border-3 border-gray-800 shadow-xl">>
+                                 class="w-full h-full rounded-full object-cover border-3 border-gray-800 shadow-xl">
                         </div>
                     </div>
                     <div class="md:w-2/3 md:pl-8">
@@ -1077,18 +1061,14 @@ environment to deploy their services.</p>
 
                 <div id="contact" class="flex space-x-6">
                     <p class="text-l text-cyan-400">Let's collaborate </p>
-                    <a href="mailto:pttkha97@gmail.com" class="hover:text-cyan-400 transition">
-                        <i class="fa fa-thin fa-envelope contact-icon"></i>
-                    </a>
+                    
                     <a href="https://www.linkedin.com/in/kha-phan/" class="hover:text-cyan-400 transition">
                         <i class="fab fa-linkedin-in"></i>
                     </a>
                     <a href="https://github.com/kha-phan" class="hover:text-cyan-400 transition">
                         <i class="fab fa-github"></i>
                     </a>
-                    <a href="https://wa.me/+84346505480" class="hover:text-cyan-400 transition">
-                        <i class="fa fa-brands fa-whatsapp"></i>
-                    </a>
+                    
                 </div>
             </div>
         </div>
@@ -1126,6 +1106,31 @@ environment to deploy their services.</p>
                 }
             });
         });
+
+
+        // Reading progress and active section navigation.
+        const readingProgress = document.getElementById('reading-progress');
+        const updateReadingProgress = () => {
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            readingProgress.style.width = (scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0) + '%';
+        };
+        window.addEventListener('scroll', updateReadingProgress, { passive: true });
+        updateReadingProgress();
+        const navTargets = [...document.querySelectorAll('nav a[href^="#"]')]
+            .map(link => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+            .filter(item => item.section);
+        if ('IntersectionObserver' in window) {
+            const sectionObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    navTargets.forEach(({link,section}) => {
+                        if (section === entry.target) link.setAttribute('aria-current','location');
+                        else link.removeAttribute('aria-current');
+                    });
+                });
+            }, { rootMargin:'-25% 0px -65% 0px' });
+            [...new Set(navTargets.map(item => item.section))].forEach(section => sectionObserver.observe(section));
+        }
 
         // Animation on scroll
         const animateOnScroll = () => {
@@ -1199,119 +1204,6 @@ environment to deploy their services.</p>
 
         // Create meteors periodically
         setInterval(createMeteor, 3000);
-
-
-        // Portfolio engagement: anonymous session counting + moderated guestbook.
-        // Configure these public values after deploying the Supabase function (see /supabase/README.md).
-        const PORTFOLIO_API_URL = ''; // e.g. https://<project-ref>.supabase.co/functions/v1/portfolio-event
-        const PORTFOLIO_PUBLIC_KEY = ''; // Supabase anon/publishable key; never put a service-role key here.
-        const engagementApiReady = Boolean(PORTFOLIO_API_URL && PORTFOLIO_PUBLIC_KEY);
-        const visitorId = (() => {
-            const key = 'kha-portfolio-visitor';
-            let value = localStorage.getItem(key);
-            if (!value) {
-                value = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'v-' + Date.now() + '-' + Math.random().toString(36).slice(2);
-                localStorage.setItem(key, value);
-            }
-            return value;
-        })();
-        const apiHeaders = { 'Content-Type': 'application/json', 'apikey': PORTFOLIO_PUBLIC_KEY, 'Authorization': 'Bearer ' + PORTFOLIO_PUBLIC_KEY };
-        async function portfolioApi(method, payload) {
-            if (!engagementApiReady) throw new Error('Guestbook is being set up. Please contact me by email for now.');
-            const response = await fetch(PORTFOLIO_API_URL, {
-                method,
-                headers: apiHeaders,
-                body: method === 'GET' ? undefined : JSON.stringify(payload || {})
-            });
-            const data = await response.json().catch(() => ({}));
-            if (!response.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
-            return data;
-        }
-        async function loadPortfolioEngagement() {
-            if (!engagementApiReady) {
-                document.getElementById('engagement-status').textContent = 'Guestbook and counters will be online soon.';
-                return;
-            }
-            try {
-                const data = await portfolioApi('GET');
-                document.getElementById('view-count').textContent = Number(data.views || 0).toLocaleString();
-                document.getElementById('like-count').textContent = Number(data.likes || 0).toLocaleString();
-                renderGuestbook(data.comments || []);
-            } catch (error) {
-                document.getElementById('engagement-status').textContent = 'Counters are temporarily unavailable.';
-            }
-        }
-        function renderGuestbook(comments) {
-            const container = document.getElementById('guestbook-comments');
-            if (!comments.length) {
-                container.innerHTML = '<p class="text-sm text-gray-500">No notes yet. You could be the first.</p>';
-                return;
-            }
-            container.replaceChildren(...comments.map(item => {
-                const article = document.createElement('article');
-                article.className = 'guest-note';
-                const name = document.createElement('p');
-                name.className = 'text-sm font-semibold text-cyan-200';
-                name.textContent = item.name || 'A visitor';
-                const message = document.createElement('p');
-                message.className = 'text-sm text-gray-300 mt-1 whitespace-pre-wrap break-words';
-                message.textContent = item.message || '';
-                const date = document.createElement('p');
-                date.className = 'text-xs text-gray-500 mt-2';
-                date.textContent = item.created_at ? new Date(item.created_at).toLocaleDateString() : '';
-                article.append(name, message, date);
-                return article;
-            }));
-        }
-        const likeButton = document.getElementById('like-button');
-        likeButton.addEventListener('click', async () => {
-            if (!engagementApiReady) {
-                document.getElementById('engagement-status').textContent = 'Likes will be enabled once the guestbook backend is configured.';
-                return;
-            }
-            likeButton.disabled = true;
-            try {
-                const result = await portfolioApi('POST', { action: 'like', visitor_id: visitorId });
-                document.getElementById('like-count').textContent = Number(result.likes || 0).toLocaleString();
-                likeButton.classList.add('is-liked');
-                likeButton.innerHTML = '<i class="fas fa-heart mr-2"></i><span>Thanks for the love!</span>';
-                document.getElementById('engagement-status').textContent = 'Thanks for stopping by.';
-            } catch (error) {
-                document.getElementById('engagement-status').textContent = error.message;
-            } finally { likeButton.disabled = false; }
-        });
-        document.getElementById('guestbook-form').addEventListener('submit', async (event) => {
-            event.preventDefault();
-            const status = document.getElementById('guestbook-status');
-            const submit = document.getElementById('guest-submit');
-            const payload = {
-                action: 'comment',
-                visitor_id: visitorId,
-                name: document.getElementById('guest-name').value.trim(),
-                email: document.getElementById('guest-email').value.trim(),
-                message: document.getElementById('guest-message').value.trim()
-            };
-            if (!payload.name || !payload.message) return;
-            if (!engagementApiReady) {
-                status.textContent = 'The guestbook is being set up. Please email me directly for now.';
-                return;
-            }
-            submit.disabled = true;
-            status.textContent = 'Sending your note...';
-            try {
-                await portfolioApi('POST', payload);
-                status.textContent = 'Thank you! Your note was sent and is waiting for review.';
-                event.target.reset();
-            } catch (error) { status.textContent = error.message; }
-            finally { submit.disabled = false; }
-        });
-        if (engagementApiReady && !sessionStorage.getItem('kha-portfolio-view-recorded')) {
-            portfolioApi('POST', { action: 'view', visitor_id: visitorId, path: location.pathname }).then(() => {
-                sessionStorage.setItem('kha-portfolio-view-recorded', '1');
-                loadPortfolioEngagement();
-            }).catch(() => {});
-        }
-        loadPortfolioEngagement();
 
 
         // Initial meteors
