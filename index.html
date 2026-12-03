@@ -181,6 +181,24 @@
         .delay-300 {
             animation-delay: 0.3s;
         }
+
+        /* Personal touches: keep the original space identity, soften the UI */
+        .section-kicker { color:#94a3b8; font-size:.68rem; letter-spacing:.24em; text-align:center; margin-bottom:.85rem; }
+        .project-card { border-color:rgba(148,163,184,.16); transition:transform .25s ease,border-color .25s ease,background .25s ease; }
+        .project-card:hover { transform:translateY(-4px); border-color:rgba(56,189,248,.48); background:rgba(15,23,42,.86); }
+        .project-index { color:#67e8f9; font:700 .68rem 'Space Mono',monospace; letter-spacing:.12em; }
+        .project-outcome { color:#a5f3fc; font-size:.82rem; line-height:1.6; }
+        .project-tag { border:1px solid rgba(56,189,248,.22); background:rgba(56,189,248,.08); color:#bae6fd; padding:.32rem .65rem; border-radius:999px; font-size:.72rem; }
+        .stat-chip { display:inline-flex; align-items:center; padding:.55rem .8rem; border:1px solid rgba(148,163,184,.2); border-radius:999px; color:#cbd5e1; font-size:.78rem; }
+        .like-button,.guest-submit { border:1px solid rgba(56,189,248,.55); border-radius:999px; padding:.72rem 1.1rem; color:#e0f2fe; background:rgba(8,145,178,.18); transition:all .2s ease; }
+        .like-button:hover,.guest-submit:hover { background:rgba(8,145,178,.34); transform:translateY(-1px); }
+        .like-button.is-liked { color:#fda4af; border-color:rgba(251,113,133,.65); }
+        .guest-input { width:100%; border:1px solid rgba(148,163,184,.25); border-radius:.65rem; background:rgba(2,6,23,.42); color:#e2e8f0; padding:.75rem .85rem; outline:none; }
+        .guest-input:focus { border-color:rgba(34,211,238,.75); box-shadow:0 0 0 3px rgba(34,211,238,.1); }
+        .guest-input::placeholder { color:#64748b; }
+        .guest-note { border-left:2px solid rgba(34,211,238,.5); padding:.1rem 0 .1rem .9rem; }
+        @media (prefers-reduced-motion:reduce) { .project-card,.like-button,.guest-submit { transition:none; } }
+
     </style>
 </head>
 <body>
@@ -204,6 +222,8 @@
                     <a href="#home" class="nav-link text-gray-300 hover:text-cyan-400 transition">Home</a>
                     <a href="#about" class="nav-link text-gray-300 hover:text-cyan-400 transition">About</a>
                     <a href="#experience" class="nav-link text-gray-300 hover:text-cyan-400 transition">Experience</a>
+                    <a href="#projects" class="nav-link text-gray-300 hover:text-cyan-400 transition">Projects</a>
+                    <a href="#guestbook" class="nav-link text-gray-300 hover:text-cyan-400 transition">Guestbook</a>
                     <a href="#education" class="nav-link text-gray-300 hover:text-cyan-400 transition">Education</a>
                     <a href="#licenses" class="nav-link text-gray-300 hover:text-cyan-400 transition">Licenses</a>
                     <a href="#skills" class="nav-link text-gray-300 hover:text-cyan-400 transition">Skills</a>
@@ -224,6 +244,8 @@
                 <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Home</a>
                 <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">About</a>
                 <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Experience</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Projects</a>
+                <a href="#guestbook" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Guestbook</a>
                 <a href="#education" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Education</a>
                 <a href="#licenses" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Licenses & certifications</a>
                 <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Skills</a>
@@ -545,6 +567,67 @@ environment to deploy their services.</p>
     </section>
 
     <!-- Education Section -->
+
+    <!-- Selected work: practical engineering stories, not just a technology list -->
+    <section id="projects" class="py-16 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-kicker">A FEW THINGS I'VE WORKED ON</div>
+            <h2 class="text-3xl font-bold text-center mb-4 text-cyan-400">SELECTED WORK</h2>
+            <p class="text-gray-400 text-center max-w-2xl mx-auto mb-12">A little more context behind the systems and tools I enjoy building. Some details are intentionally high-level to respect confidentiality.</p>
+            <div class="grid md:grid-cols-2 gap-6">
+                <article class="glass-card project-card p-7 rounded-xl animate-fade-in">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="project-index">01 / BANKING</span>
+                        <i class="fas fa-diagram-project text-cyan-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Event-driven compliance platform</h3>
+                    <p class="text-gray-300 leading-relaxed mb-5">Contributed to a banking microservices platform that orchestrates compliance-engine workflows. Worked with asynchronous messaging and distributed transaction patterns to connect internal services and external systems reliably.</p>
+                    <div class="project-outcome"><i class="fas fa-check-circle mr-2"></i>Engineering focus: reliable workflows, service integration and operational resilience</div>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="project-tag">AWS Lambda</span><span class="project-tag">SQS / SNS</span><span class="project-tag">Saga pattern</span><span class="project-tag">RDS</span><span class="project-tag">DynamoDB</span>
+                    </div>
+                </article>
+                <article class="glass-card project-card p-7 rounded-xl animate-fade-in delay-100">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="project-index">02 / AI & BACKEND</span>
+                        <i class="fas fa-route text-cyan-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">AI travel recommendation service</h3>
+                    <p class="text-gray-300 leading-relaxed mb-5">Built a FastAPI application that generates travel recommendations with the OpenAI API. Long-running work is handled asynchronously by Kafka workers, with task state persisted for users to retrieve results later.</p>
+                    <div class="project-outcome"><i class="fas fa-check-circle mr-2"></i>Engineering focus: API design, background processing and task lifecycle management</div>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="project-tag">Python 3.11</span><span class="project-tag">FastAPI</span><span class="project-tag">OpenAI API</span><span class="project-tag">Kafka</span><span class="project-tag">MongoDB</span><span class="project-tag">Docker Compose</span>
+                    </div>
+                </article>
+                <article class="glass-card project-card p-7 rounded-xl animate-fade-in delay-200">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="project-index">03 / PLATFORM</span>
+                        <i class="fas fa-cloud text-cyan-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Delivery & production operations</h3>
+                    <p class="text-gray-300 leading-relaxed mb-5">Alongside backend development, worked across CI/CD, containerization, deployment troubleshooting, observability and production support. This platform experience helps me design services with their operational lifecycle in mind.</p>
+                    <div class="project-outcome"><i class="fas fa-check-circle mr-2"></i>Engineering focus: build, ship, observe and support production systems</div>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="project-tag">Docker</span><span class="project-tag">Kubernetes</span><span class="project-tag">AWS</span><span class="project-tag">Jenkins</span><span class="project-tag">GitHub Actions</span><span class="project-tag">Splunk</span>
+                    </div>
+                </article>
+                <article class="glass-card project-card p-7 rounded-xl animate-fade-in delay-300">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="project-index">04 / CONTINUOUS LEARNING</span>
+                        <i class="fas fa-flask text-cyan-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Personal engineering lab</h3>
+                    <p class="text-gray-300 leading-relaxed mb-5">A space for small experiments, technical notes and learning projects — from Python backend patterns to AI-assisted development. I use it to turn concepts into working software and document what I learn.</p>
+                    <div class="project-outcome"><i class="fas fa-check-circle mr-2"></i>Engineering focus: curiosity, hands-on learning and sharing practical knowledge</div>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="project-tag">Python</span><span class="project-tag">System design</span><span class="project-tag">LLM APIs</span><span class="project-tag">Automation</span>
+                    </div>
+                </article>
+            </div>
+            <p class="text-xs text-gray-500 mt-6 text-center">Project descriptions are deliberately kept at a non-confidential level. Technologies reflect hands-on work or personal implementation, not necessarily every production system.</p>
+        </div>
+    </section>
+
     <section id="education" class="py-16 relative">
 
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -880,6 +963,53 @@ environment to deploy their services.</p>
     </section>
 
     <!-- Music Section -->
+
+    <!-- Lightweight guestbook and engagement -->
+    <section id="guestbook" class="py-16 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-kicker">LEAVE A NOTE IF SOMETHING RESONATES</div>
+            <h2 class="text-3xl font-bold text-center mb-4 text-cyan-400">THE GUESTBOOK</h2>
+            <p class="text-gray-400 text-center max-w-2xl mx-auto mb-10">Thanks for stopping by. If you found something useful or want to exchange ideas, leave a note.</p>
+            <div class="grid md:grid-cols-5 gap-6">
+                <div class="md:col-span-2 glass-card p-7 rounded-xl">
+                    <h3 class="text-xl font-semibold mb-3">A small hello goes a long way.</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">This is a personal corner of the internet. No account needed — comments are reviewed before appearing publicly, and I receive an email when someone leaves a note.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="stat-chip"><i class="far fa-eye mr-2"></i><span id="view-count">—</span><span class="ml-1">visits</span></div>
+                        <div class="stat-chip"><i class="far fa-heart mr-2"></i><span id="like-count">—</span><span class="ml-1">likes</span></div>
+                    </div>
+                    <button id="like-button" type="button" class="like-button mt-6"><i class="far fa-heart mr-2"></i><span>Leave a like</span></button>
+                    <p id="engagement-status" class="text-xs text-gray-500 mt-3" aria-live="polite">A quiet counter, no invasive visitor fingerprinting.</p>
+                </div>
+                <div class="md:col-span-3 glass-card p-7 rounded-xl">
+                    <h3 class="text-xl font-semibold mb-5">Write in the guestbook</h3>
+                    <form id="guestbook-form" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <label class="block text-sm text-gray-300">Your name
+                                <input id="guest-name" name="name" maxlength="60" required class="guest-input mt-2" placeholder="How should I call you?">
+                            </label>
+                            <label class="block text-sm text-gray-300">Email <span class="text-gray-500">(optional, never shown)</span>
+                                <input id="guest-email" name="email" type="email" maxlength="120" class="guest-input mt-2" placeholder="you@example.com">
+                            </label>
+                        </div>
+                        <label class="block text-sm text-gray-300">Your message
+                            <textarea id="guest-message" name="message" maxlength="1000" rows="4" required class="guest-input mt-2" placeholder="A thought, a question, or just hello..."></textarea>
+                        </label>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                            <p class="text-xs text-gray-500">Messages are held for review before appearing on this page.</p>
+                            <button id="guest-submit" type="submit" class="guest-submit">Send a note <i class="fas fa-arrow-right ml-2"></i></button>
+                        </div>
+                        <p id="guestbook-status" class="text-sm text-cyan-300" aria-live="polite"></p>
+                    </form>
+                    <div class="border-t border-slate-700/70 mt-7 pt-6">
+                        <h4 class="text-sm uppercase tracking-widest text-gray-400 mb-4">Notes from visitors</h4>
+                        <div id="guestbook-comments" class="space-y-4"><p class="text-sm text-gray-500">No notes yet. You could be the first.</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="music" class="py-16 relative">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-3xl font-bold text-center mb-12 text-cyan-400 animate-fade-in">SOUNDTRACK</h2>
@@ -1064,6 +1194,120 @@ environment to deploy their services.</p>
 
         // Create meteors periodically
         setInterval(createMeteor, 3000);
+
+
+        // Portfolio engagement: anonymous session counting + moderated guestbook.
+        // Configure these public values after deploying the Supabase function (see /supabase/README.md).
+        const PORTFOLIO_API_URL = ''; // e.g. https://<project-ref>.supabase.co/functions/v1/portfolio-event
+        const PORTFOLIO_PUBLIC_KEY = ''; // Supabase anon/publishable key; never put a service-role key here.
+        const engagementApiReady = Boolean(PORTFOLIO_API_URL && PORTFOLIO_PUBLIC_KEY);
+        const visitorId = (() => {
+            const key = 'kha-portfolio-visitor';
+            let value = localStorage.getItem(key);
+            if (!value) {
+                value = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'v-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+                localStorage.setItem(key, value);
+            }
+            return value;
+        })();
+        const apiHeaders = { 'Content-Type': 'application/json', 'apikey': PORTFOLIO_PUBLIC_KEY, 'Authorization': 'Bearer ' + PORTFOLIO_PUBLIC_KEY };
+        async function portfolioApi(method, payload) {
+            if (!engagementApiReady) throw new Error('Guestbook is being set up. Please contact me by email for now.');
+            const response = await fetch(PORTFOLIO_API_URL, {
+                method,
+                headers: apiHeaders,
+                body: method === 'GET' ? undefined : JSON.stringify(payload || {})
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+            return data;
+        }
+        async function loadPortfolioEngagement() {
+            if (!engagementApiReady) {
+                document.getElementById('engagement-status').textContent = 'Guestbook and counters will be online soon.';
+                return;
+            }
+            try {
+                const data = await portfolioApi('GET');
+                document.getElementById('view-count').textContent = Number(data.views || 0).toLocaleString();
+                document.getElementById('like-count').textContent = Number(data.likes || 0).toLocaleString();
+                renderGuestbook(data.comments || []);
+            } catch (error) {
+                document.getElementById('engagement-status').textContent = 'Counters are temporarily unavailable.';
+            }
+        }
+        function renderGuestbook(comments) {
+            const container = document.getElementById('guestbook-comments');
+            if (!comments.length) {
+                container.innerHTML = '<p class="text-sm text-gray-500">No notes yet. You could be the first.</p>';
+                return;
+            }
+            container.replaceChildren(...comments.map(item => {
+                const article = document.createElement('article');
+                article.className = 'guest-note';
+                const name = document.createElement('p');
+                name.className = 'text-sm font-semibold text-cyan-200';
+                name.textContent = item.name || 'A visitor';
+                const message = document.createElement('p');
+                message.className = 'text-sm text-gray-300 mt-1 whitespace-pre-wrap break-words';
+                message.textContent = item.message || '';
+                const date = document.createElement('p');
+                date.className = 'text-xs text-gray-500 mt-2';
+                date.textContent = item.created_at ? new Date(item.created_at).toLocaleDateString() : '';
+                article.append(name, message, date);
+                return article;
+            }));
+        }
+        const likeButton = document.getElementById('like-button');
+        likeButton.addEventListener('click', async () => {
+            if (!engagementApiReady) {
+                document.getElementById('engagement-status').textContent = 'Likes will be enabled once the guestbook backend is configured.';
+                return;
+            }
+            likeButton.disabled = true;
+            try {
+                const result = await portfolioApi('POST', { action: 'like', visitor_id: visitorId });
+                document.getElementById('like-count').textContent = Number(result.likes || 0).toLocaleString();
+                likeButton.classList.add('is-liked');
+                likeButton.innerHTML = '<i class="fas fa-heart mr-2"></i><span>Thanks for the love!</span>';
+                document.getElementById('engagement-status').textContent = 'Thanks for stopping by.';
+            } catch (error) {
+                document.getElementById('engagement-status').textContent = error.message;
+            } finally { likeButton.disabled = false; }
+        });
+        document.getElementById('guestbook-form').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const status = document.getElementById('guestbook-status');
+            const submit = document.getElementById('guest-submit');
+            const payload = {
+                action: 'comment',
+                visitor_id: visitorId,
+                name: document.getElementById('guest-name').value.trim(),
+                email: document.getElementById('guest-email').value.trim(),
+                message: document.getElementById('guest-message').value.trim()
+            };
+            if (!payload.name || !payload.message) return;
+            if (!engagementApiReady) {
+                status.textContent = 'The guestbook is being set up. Please email me directly for now.';
+                return;
+            }
+            submit.disabled = true;
+            status.textContent = 'Sending your note...';
+            try {
+                await portfolioApi('POST', payload);
+                status.textContent = 'Thank you! Your note was sent and is waiting for review.';
+                event.target.reset();
+            } catch (error) { status.textContent = error.message; }
+            finally { submit.disabled = false; }
+        });
+        if (engagementApiReady && !sessionStorage.getItem('kha-portfolio-view-recorded')) {
+            portfolioApi('POST', { action: 'view', visitor_id: visitorId, path: location.pathname }).then(() => {
+                sessionStorage.setItem('kha-portfolio-view-recorded', '1');
+                loadPortfolioEngagement();
+            }).catch(() => {});
+        }
+        loadPortfolioEngagement();
+
 
         // Initial meteors
 <!--        for (let i = 0; i < 5; i++) {-->
