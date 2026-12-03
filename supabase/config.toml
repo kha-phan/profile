@@ -1,0 +1,2 @@
+[functions.portfolio-event]
+verify_jwt = false
