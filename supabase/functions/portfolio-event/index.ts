@@ -9,8 +9,38 @@ const corsHeaders = {
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
+
+async function rateLimitKey(req: Request, action: string, visitorId = "") {
+  // Hash the network identifier before storage; never persist raw IP addresses.
+  const forwarded = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const networkId = forwarded || req.headers.get("cf-connecting-ip") || visitorId || "unknown";
+  const bytes = new TextEncoder().encode(`${action}:${networkId}`);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function enforceRateLimit(
+  supabase: ReturnType<typeof createClient>,
+  req: Request,
+  action: string,
+  visitorId = "",
+  maxRequests = 10,
+  windowSeconds = 60,
+) {
+  const key = await rateLimitKey(req, action, visitorId);
+  const { data, error } = await supabase.rpc("consume_portfolio_rate_limit", {
+    p_rate_key: key,
+    p_max_requests: maxRequests,
+    p_window_seconds: windowSeconds,
+  });
+  if (error) {
+    console.error("Rate-limit check failed:", error.message);
+    return false; // Fail closed if the abuse-control store is unavailable.
+  }
+  return data === true;
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -31,6 +61,9 @@ Deno.serve(async (req) => {
   });
 
   if (req.method === "GET") {
+    if (!await enforceRateLimit(supabase, req, "read", "", 60, 60)) {
+      return json({ error: "Too many requests. Please try again shortly." }, 429);
+    }
     const [views, likes, comments] = await Promise.all([
       supabase.from("portfolio_page_views").select("*", { count: "exact", head: true }),
       supabase.from("portfolio_likes").select("*", { count: "exact", head: true }),
@@ -53,11 +86,32 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "Method not allowed." }, 405);
 
   try {
-    const body = await req.json();
+    const contentType = req.headers.get("content-type") || "";
+    if (!contentType.toLowerCase().includes("application/json")) {
+      return json({ error: "Content-Type must be application/json." }, 415);
+    }
+    const rawBody = await req.text();
+    if (new TextEncoder().encode(rawBody).length > 12_000) {
+      return json({ error: "Request is too large." }, 413);
+    }
+    const body = JSON.parse(rawBody);
+    // Honeypot field: bots that fill this invisible field receive a harmless success response.
+    if (String(body.website || "").trim()) return json({ ok: true });
     const action = String(body.action || "");
     const visitorId = String(body.visitor_id || "").slice(0, 80);
     if (!/^[a-zA-Z0-9_-]{8,80}$/.test(visitorId)) {
       return json({ error: "Invalid visitor token." }, 400);
+    }
+
+    const limits: Record<string, [number, number]> = {
+      view: [60, 60],
+      like: [10, 3600],
+      comment: [3, 3600],
+    };
+    const limit = limits[action];
+    if (!limit) return json({ error: "Unknown action." }, 400);
+    if (!await enforceRateLimit(supabase, req, action, visitorId, limit[0], limit[1])) {
+      return json({ error: "Too many requests. Please try again later." }, 429);
     }
 
     if (action === "view") {
@@ -107,7 +161,8 @@ Deno.serve(async (req) => {
     }
 
     return json({ error: "Unknown action." }, 400);
-  } catch {
+  } catch (error) {
+    console.error("Portfolio event request failed:", error);
     return json({ error: "Invalid request." }, 400);
   }
 });
@@ -120,10 +175,16 @@ async function sendNotification(subject: string, text: string) {
     console.warn("Email notification is not configured; event was saved.");
     return;
   }
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], subject, text }),
-  });
-  if (!response.ok) console.error("Email notification failed:", await response.text());
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to: [to], subject, text }),
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!response.ok) console.error("Email notification failed:", response.status);
+  } catch (error) {
+    // Notification failures must not turn a successfully stored event into a failed request.
+    console.error("Email notification request failed:", error);
+  }
 }
