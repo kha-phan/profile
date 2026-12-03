@@ -1066,6 +1066,40 @@ environment to deploy their services.</p>
                 </div>
             </div>
         </div>
+    
+    <!-- Guestbook is intentionally staged behind a feature flag until end-to-end verification. -->
+    <section id="guestbook" class="py-16 relative hidden" hidden aria-labelledby="guestbook-title">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-kicker">A SMALL CORNER FOR VISITORS</div>
+            <h2 id="guestbook-title" class="text-3xl font-bold text-center mb-4 text-cyan-400">GUESTBOOK</h2>
+            <p class="text-gray-400 text-center max-w-2xl mx-auto mb-8">Leave a short note. Messages are reviewed before they appear publicly.</p>
+            <div class="glass-card rounded-xl p-6 md:p-8">
+                <form id="guestbook-form" class="space-y-4" novalidate>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <label class="block text-sm text-gray-300">Name
+                            <input id="guestbook-name" name="name" maxlength="60" required autocomplete="name" class="mt-2 w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white" />
+                        </label>
+                        <label class="block text-sm text-gray-300">Email (optional, private)
+                            <input id="guestbook-email" name="email" type="email" maxlength="120" autocomplete="email" class="mt-2 w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white" />
+                        </label>
+                    </div>
+                    <label class="block text-sm text-gray-300">Message
+                        <textarea id="guestbook-message" name="message" maxlength="1000" minlength="3" required rows="4" class="mt-2 w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white"></textarea>
+                    </label>
+                    <div class="absolute -left-[10000px]" aria-hidden="true">
+                        <label>Leave this field empty<input id="guestbook-website" name="website" tabindex="-1" autocomplete="off" /></label>
+                    </div>
+                    <div id="guestbook-turnstile"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                        <button id="guestbook-submit" type="submit" class="rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-6 py-3 disabled:opacity-50">Send for review</button>
+                        <p id="guestbook-status" class="text-sm text-gray-400" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
+            </div>
+            <div id="guestbook-messages" class="mt-8 space-y-4" aria-live="polite"></div>
+        </div>
+    </section>
+
     </footer>
 
     <script>
@@ -1205,5 +1239,6 @@ environment to deploy their services.</p>
 <!--            setTimeout(createMeteor, i * 800);-->
 <!--        }-->
     </script>
+    <script src="assets/js/guestbook.js" defer></script>
 </body>
 </html>
