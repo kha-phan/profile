@@ -15,8 +15,17 @@ const json = (data: unknown, status = 200) =>
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
-  const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const secretKeysRaw = Deno.env.get("SUPABASE_SECRET_KEYS");
+  const serviceKey = secretKeysRaw
+    ? (JSON.parse(secretKeysRaw) as Record<string, string>).default
+    : Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+
+  if (!supabaseUrl || !serviceKey) {
+    console.error("Supabase server credentials are not configured.");
+    return json({ error: "The portfolio service is not configured." }, 500);
+  }
+
   const supabase = createClient(supabaseUrl, serviceKey, {
     auth: { persistSession: false },
   });
