@@ -22,7 +22,7 @@ The website remains a static GitHub Pages site. Visitor counters, likes, moderat
 4. Configure Edge Function secrets:
    ```bash
    supabase secrets set RESEND_API_KEY=re_xxx
-   supabase secrets set NOTIFY_EMAIL=tkrainy3005@gmail.com
+   supabase secrets set NOTIFY_EMAIL=YOUR_PRIVATE_NOTIFICATION_ADDRESS
    supabase secrets set FROM_EMAIL="Portfolio <notifications@your-verified-domain.com>"
    ```
    The platform provides `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the function runtime. Verify your sender domain with Resend before sending.
