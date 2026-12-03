@@ -1,7 +1,9 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+const ALLOWED_ORIGIN = "https://kha-phan.github.io";
+const ALLOWED_HOSTNAME = "kha-phan.github.io";
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "https://kha-phan.github.io",
+  "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
   "Access-Control-Allow-Headers": "authorization, apikey, content-type",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Vary": "Origin",
@@ -43,8 +45,36 @@ async function enforceRateLimit(
   return data === true;
 }
 
+async function verifyTurnstile(token: string) {
+  const secret = Deno.env.get("TURNSTILE_SECRET");
+  if (!secret || !token || token.length > 2048) return false;
+
+  try {
+    const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ secret, response: token }),
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!response.ok) return false;
+    const result = await response.json();
+    return result.success === true &&
+      result.hostname === ALLOWED_HOSTNAME &&
+      result.action === "guestbook";
+  } catch (error) {
+    console.error("Turnstile verification unavailable.");
+    return false;
+  }
+}
+
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const origin = req.headers.get("origin");
+  if (origin && origin !== ALLOWED_ORIGIN) {
+    return new Response("Forbidden", { status: 403 });
+  }
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
+  }
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const secretKeysRaw = Deno.env.get("SUPABASE_SECRET_KEYS");
@@ -142,6 +172,16 @@ Deno.serve(async (req) => {
       if (!name || message.length < 3) return json({ error: "Please add your name and a short message." }, 400);
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return json({ error: "Please check the email address." }, 400);
+      }
+
+      // Guestbook writes require a valid, single-use Cloudflare Turnstile token.
+      // If the secret is not configured, comments stay disabled (fail closed).
+      if (!Deno.env.get("TURNSTILE_SECRET")) {
+        return json({ error: "Guestbook verification is not configured yet." }, 503);
+      }
+      const turnstileToken = String(body.turnstile_token || "");
+      if (!await verifyTurnstile(turnstileToken)) {
+        return json({ error: "Verification failed. Please try again." }, 403);
       }
 
       // Basic per-visitor cooldown to reduce accidental spam.
