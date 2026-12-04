@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0b1220">
+  <title>Portfolio Admin | Kha Phan</title>
+  <link rel="stylesheet" href="admin/admin.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PRIVATE WORKSPACE</p>
+        <h1>Portfolio dashboard</h1>
+        <p class="muted">Engagement, visitor messages and moderation</p>
+      </div>
+      <a class="back-link" href="/profile/">View portfolio ↗</a>
+    </header>
+
+    <section id="login-panel" class="panel auth-panel">
+      <h2>Sign in with a magic link</h2>
+      <p class="muted">Use the email address associated with your Supabase/GitHub account. No password is required.</p>
+      <form id="login-form">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+        <button id="send-link" type="submit">Send magic link</button>
+      </form>
+      <p id="login-status" class="status" role="status" aria-live="polite"></p>
+      <p class="hint">Only accounts explicitly approved by the portfolio owner can view or manage dashboard data.</p>
+    </section>
+
+    <section id="pending-panel" class="panel hidden">
+      <h2>Account verification received</h2>
+      <p class="muted">Your email is verified, but this account has not yet been granted dashboard access. The owner must approve this account once.</p>
+      <p class="muted">Account ID: <code id="account-id"></code></p>
+      <button id="signout-pending" class="button-secondary" type="button">Sign out</button>
+      <p id="pending-status" class="status" role="status"></p>
+    </section>
+
+    <section id="dashboard-panel" class="hidden">
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow">OVERVIEW</p>
+          <h2>Activity at a glance</h2>
+          <p id="signed-in-as" class="muted"></p>
+        </div>
+        <div class="heading-actions">
+          <button id="refresh" class="button-secondary" type="button">Refresh</button>
+          <button id="signout" class="button-secondary" type="button">Sign out</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total views</span><strong id="stat-views">—</strong></article>
+        <article class="stat-card"><span>Total likes</span><strong id="stat-likes">—</strong></article>
+        <article class="stat-card"><span>All messages</span><strong id="stat-comments">—</strong></article>
+        <article class="stat-card accent"><span>Awaiting review</span><strong id="stat-pending">—</strong></article>
+      </div>
+
+      <section class="panel">
+        <div class="section-heading"><div><h2>Last 14 days</h2><p class="muted">Daily views, likes and messages</p></div></div>
+        <div id="activity-chart" class="chart" aria-label="Daily activity chart"></div>
+        <div class="legend"><span><i class="dot views"></i>Views</span><span><i class="dot likes"></i>Likes</span><span><i class="dot comments"></i>Messages</span></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><h2>Guestbook moderation</h2><p class="muted">Approve a message to make it visible on the public portfolio. Delete removes it permanently.</p></div></div>
+        <div id="comments-list" class="comments-list"></div>
+      </section>
+      <p id="dashboard-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer class="footer muted">Private admin interface · Data requests are authorized by Supabase Auth and a server-side allowlist.</footer>
+  </main>
+  <script type="module" src="admin/admin.js"></script>
+</body>
+</html>

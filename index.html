@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kha Phan | Senior Software Engineer</title>
+    <meta name="description" content="Kha Phan's engineering portfolio — software engineering, distributed systems, cloud platforms and selected projects.">
+    <meta name="theme-color" content="#0b1220">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            scroll-behavior: smooth;
+            color: #e2e8f0;
+            background-color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'DM Serif Display', serif;
+        }
+
+        /* Space Background */
+        .space-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            overflow: hidden;
+        }
+
+        /* Stars */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            background: url('https://assets.codepen.io/1231630/stars.png') repeat top center;
+            z-index: 0;
+        }
+
+        /* Meteors */
+        .meteor {
+            position: absolute;
+            width: 300px;
+            height: 1px;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%,rgba(255,255,255,0.8) 50%,rgba(255,255,255,0) 100%);
+            transform: rotate(-45deg);
+            animation: meteor 3s linear infinite;
+            opacity: 0;
+        }
+
+        .meteor:before {
+            content: "";
+            position: absolute;
+            width: 4px;
+            height: 5px;
+            border-radius: 50%;
+            margin-top: -2px;
+            background: rgba(255,255,255,0.8);
+            box-shadow: 0 0 15px 3px #fff;
+        }
+
+        @keyframes meteor {
+            0% { transform: rotate(-45deg) translateX(0); opacity: 1; }
+            70% { opacity: 1; }
+            100% { transform: rotate(-45deg) translateX(-1000px); opacity: 0; }
+        }
+
+        /* Navigation */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #38bdf8;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Glassmorphism effect */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        /* Tech skills scroll */
+        .skills-scroll-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skills-scroll {
+            display: flex;
+            animation: scroll 10s linear infinite;
+        }
+
+        .skills-scroll:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .skill-badge {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .skill-badge:hover {
+            background: rgba(56, 189, 248, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Music player */
+        .music-player {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(56, 189, 248, 0.2);
+            border-radius: 3px;
+        }
+
+        .progress {
+            height: 100%;
+            background: #38bdf8;
+            border-radius: 3px;
+            width: 0%;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+
+        /* Personal touches: keep the original space identity, soften the UI */
+        .section-kicker { color:#94a3b8; font-size:.68rem; letter-spacing:.24em; text-align:center; margin-bottom:.85rem; }
+        .project-card { border-color:rgba(148,163,184,.16); transition:transform .25s ease,border-color .25s ease,background .25s ease; }
+        .project-card:hover { transform:translateY(-4px); border-color:rgba(56,189,248,.48); background:rgba(15,23,42,.86); }
+        .project-index { color:#67e8f9; font:600 .68rem 'IBM Plex Mono',monospace; letter-spacing:.12em; }
+        .project-outcome { color:#a5f3fc; font-size:.82rem; line-height:1.6; }
+        .project-tag { border:1px solid rgba(56,189,248,.22); background:rgba(56,189,248,.08); color:#bae6fd; padding:.32rem .65rem; border-radius:999px; font-size:.72rem; }
+        .stat-chip { display:inline-flex; align-items:center; padding:.55rem .8rem; border:1px solid rgba(148,163,184,.2); border-radius:999px; color:#cbd5e1; font-size:.78rem; }
+
+
+        :root { color-scheme:dark; --accent:#67e8f9; }
+        html { scroll-padding-top:5.5rem; }
+        body { font-family:'DM Sans',sans-serif; color:#e7edf5; background:#0b1220; line-height:1.7; }
+        h1,h2,h3,h4 { font-family:'DM Serif Display',serif; letter-spacing:-.025em; font-weight:400; }
+        .space-bg { background:radial-gradient(ellipse at 72% 8%,#17334a 0%,#101d30 34%,#0b1220 78%); }
+        .stars { opacity:.26; }
+        .glass-nav { background:rgba(10,18,31,.86); border-bottom:1px solid rgba(148,163,184,.13); backdrop-filter:blur(18px); }
+        .glass-card,.music-player { background:linear-gradient(145deg,rgba(23,39,58,.84),rgba(13,24,39,.78)); border:1px solid rgba(148,163,184,.16); box-shadow:0 18px 50px rgba(0,0,0,.12); backdrop-filter:blur(12px); }
+        .nav-link { font-size:.9rem; color:#c4d0dd; }
+        .nav-link::after { background:#67e8f9; height:2px; }
+        .nav-link[aria-current="location"] { color:#67e8f9; }
+        section { scroll-margin-top:5rem; }
+        section > div > h2 { letter-spacing:-.035em; text-transform:none; font-size:clamp(2rem,4vw,2.65rem); }
+        .section-kicker { font-family:'IBM Plex Mono',monospace; color:#94a3b8; }
+        .project-card,.glass-card { border-radius:1.15rem; }
+        .project-card:hover { transform:translateY(-5px); border-color:rgba(103,232,249,.42); }
+        .skill-badge { border-color:rgba(103,232,249,.2); background:rgba(103,232,249,.07); }
+        .skill-badge:hover { background:rgba(103,232,249,.15); }
+        .project-tag,.stat-chip { font-family:'IBM Plex Mono',monospace; }
+        #reading-progress { position:fixed; z-index:100; inset:0 auto auto 0; height:3px; width:0; background:linear-gradient(90deg,#67e8f9,#f0ab83); box-shadow:0 0 12px rgba(103,232,249,.4); }
+        #home h1 { font-family:'DM Sans',sans-serif; font-weight:700; letter-spacing:-.055em; line-height:1.08; }
+        #home h2 { font-family:'DM Serif Display',serif; }
+        #home p { max-width:36rem; color:#bdc9d7; line-height:1.85; }
+        #home img { border-color:rgba(148,163,184,.28); box-shadow:0 25px 70px rgba(0,0,0,.28); }
+        footer { background:rgba(7,14,25,.88)!important; border-color:rgba(148,163,184,.13)!important; }
+        a:focus-visible,button:focus-visible { outline:2px solid #67e8f9; outline-offset:4px; }
+        ::selection { color:#07111d; background:#a5f3fc; }
+        @media(max-width:767px) { .glass-nav .text-xl{font-size:1rem} #home{padding-top:7rem} #home h1{font-size:clamp(2.35rem,10vw,3.5rem)} section.py-16{padding-top:3.5rem;padding-bottom:3.5rem} .glass-card{padding:1.35rem} }
+        @media(prefers-reduced-motion:reduce) { *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
+
+    
+        /* Interactive technical skills showcase */
+        .skill-showcase-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15rem; }
+        .skill-showcase { position:relative; overflow:hidden; padding:1.5rem; border-color:rgba(103,232,249,.16); transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s ease,box-shadow .35s ease; }
+        .skill-showcase::before { content:""; position:absolute; inset:0 35% auto 0; height:1px; background:linear-gradient(90deg,transparent,#67e8f9,transparent); opacity:.65; }
+        .skill-showcase:hover { transform:translateY(-6px); border-color:rgba(103,232,249,.48); box-shadow:0 22px 55px rgba(0,0,0,.22),0 0 28px rgba(34,211,238,.06); }
+        .skill-card-top { display:flex; justify-content:space-between; align-items:center; color:#8da3b8; font:600 .68rem 'IBM Plex Mono',monospace; letter-spacing:.14em; }
+        .skill-card-icon { color:#67e8f9; font-size:1.1rem; }
+        .skill-visual { height:132px; margin:1.15rem 0 1.2rem; border:1px solid rgba(148,163,184,.12); border-radius:.85rem; background:radial-gradient(ellipse at 50% 50%,rgba(34,211,238,.08),rgba(8,18,32,.25) 70%); position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+        .skill-showcase h3 { font:600 1.12rem 'DM Sans',sans-serif; color:#e6f4fb; margin-bottom:.35rem; }
+        .skill-showcase p { color:#9fb0c2; font-size:.86rem; line-height:1.6; min-height:2.7rem; margin-bottom:1rem; }
+        .skill-chip-list { display:flex; flex-wrap:wrap; gap:.45rem; }
+        .skill-chip-list span { border:1px solid rgba(103,232,249,.17); background:rgba(103,232,249,.055); color:#b9dce8; border-radius:999px; padding:.32rem .62rem; font:500 .69rem 'IBM Plex Mono',monospace; transition:background .2s ease,border-color .2s ease,transform .2s ease; }
+        .skill-chip-list span:hover { background:rgba(103,232,249,.15); border-color:rgba(103,232,249,.5); transform:translateY(-2px); }
+        .terminal-visual { display:block; padding:1rem 1.2rem; font: .78rem 'IBM Plex Mono',monospace; }
+        .terminal-head { display:flex; align-items:center; gap:.35rem; padding-bottom:.8rem; margin-bottom:.75rem; border-bottom:1px solid rgba(148,163,184,.13); }
+        .terminal-head span { width:7px; height:7px; border-radius:50%; background:#64748b; }
+        .terminal-head span:first-child { background:#fb7185; }.terminal-head span:nth-child(2){background:#fbbf24}.terminal-head span:nth-child(3){background:#34d399}
+        .terminal-head small { margin-left:auto; color:#71869a; font-size:.65rem; }
+        .terminal-code { color:#cbd5e1; margin:.35rem 0; white-space:nowrap; }.terminal-code b{color:#67e8f9;font-weight:500}.terminal-code i{color:#c4b5fd;font-style:normal}.terminal-code em{color:#f0ab83;font-style:normal}.terminal-code.indent{padding-left:1rem}
+        .terminal-cursor { display:inline-block; width:6px; height:13px; vertical-align:middle; margin-left:3px; background:#67e8f9; animation:skillBlink 1s steps(2,end) infinite; }
+        @keyframes skillBlink { 50%{opacity:0} }
+        .cloud-core { width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(34,211,238,.12);border:1px solid rgba(103,232,249,.38);color:#67e8f9;font-size:1.35rem;box-shadow:0 0 28px rgba(34,211,238,.13);z-index:2; }
+        .cloud-node { position:absolute;z-index:2;padding:.3rem .55rem;border-radius:.45rem;background:#14283a;border:1px solid rgba(103,232,249,.3);color:#c8eaf3;font:600 .62rem 'IBM Plex Mono',monospace;animation:nodeFloat 3.8s ease-in-out infinite; }
+        .node-a{top:17px;left:16%}.node-b{top:22px;right:13%;animation-delay:-1.2s}.node-c{bottom:15px;right:23%;animation-delay:-2.1s}
+        .cloud-link { position:absolute;height:1px;width:26%;background:linear-gradient(90deg,transparent,rgba(103,232,249,.55),transparent);transform-origin:left;animation:linkPulse 2.4s ease-in-out infinite; }
+        .link-a{top:45px;left:27%;transform:rotate(18deg)}.link-b{top:49px;right:24%;transform:rotate(-15deg)}.link-c{bottom:36px;left:48%;transform:rotate(28deg)}
+        @keyframes nodeFloat { 50%{translate:0 -5px} }
+        @keyframes linkPulse { 50%{opacity:.25} }
+        .stream-visual { gap:.65rem; padding:1rem; }
+        .stream-source,.stream-target { border:1px solid rgba(103,232,249,.32);border-radius:.55rem;padding:.55rem .7rem;color:#a5f3fc;background:rgba(34,211,238,.08);font:600 .7rem 'IBM Plex Mono',monospace;z-index:1; }
+        .stream-track { display:flex;align-items:center;justify-content:space-around;width:45%;height:2px;background:rgba(103,232,249,.2);position:relative; }
+        .stream-track span { position:absolute;width:7px;height:7px;border-radius:50%;background:#67e8f9;box-shadow:0 0 12px #22d3ee;animation:packetTravel 2.2s linear infinite; }
+        .stream-track span:nth-child(2){animation-delay:-.75s}.stream-track span:nth-child(3){animation-delay:-1.5s}
+        @keyframes packetTravel { from{left:0;opacity:0}15%{opacity:1}85%{opacity:1}to{left:100%;opacity:0} }
+        .stream-caption { position:absolute;bottom:17px;color:#7f9bad;font: .58rem 'IBM Plex Mono',monospace;letter-spacing:.12em; }
+        .quality-ring { width:56px;height:56px;border:1px solid rgba(103,232,249,.6);border-radius:50%;display:grid;place-items:center;color:#67e8f9;background:rgba(34,211,238,.1);box-shadow:0 0 24px rgba(34,211,238,.13);z-index:2; }
+        .quality-orbit { position:absolute;width:106px;height:62px;border:1px solid rgba(103,232,249,.23);border-radius:50%;animation:orbitSpin 8s linear infinite; }
+        .orbit-two { width:145px;height:83px;transform:rotate(58deg);animation-direction:reverse;border-color:rgba(196,181,253,.22); }
+        @keyframes orbitSpin { to{rotate:360deg} }
+        .quality-label { position:absolute;color:#9bb7c7;font:600 .56rem 'IBM Plex Mono',monospace;letter-spacing:.1em; }
+        .label-one{top:17px;left:18%}.label-two{top:20px;right:13%}.label-three{bottom:15px;right:23%}
+        [data-skill-reveal] { opacity:0; translate:0 18px; transition:opacity .65s ease,translate .65s cubic-bezier(.2,.8,.2,1); }
+        [data-skill-reveal].is-visible { opacity:1; translate:0 0; }
+        [data-skill-reveal]:nth-child(2){transition-delay:.08s}[data-skill-reveal]:nth-child(3){transition-delay:.16s}[data-skill-reveal]:nth-child(4){transition-delay:.24s}
+        .skill-footnote { text-align:center;color:#72869a;font-size:.72rem;margin-top:1.6rem; }
+        @media(max-width:767px){.skill-showcase-grid{grid-template-columns:1fr}.skill-showcase{padding:1.2rem}.skill-visual{height:120px}.skill-showcase p{min-height:0}}
+        @media(prefers-reduced-motion:reduce){.skill-visual *,.skill-showcase *{animation:none!important;transition:none!important}[data-skill-reveal]{opacity:1;translate:none}}
+
+
+        /* Always-available floating appreciation action */
+        .floating-appreciation { position:fixed; z-index:80; right:clamp(14px,2.2vw,30px); top:50%; translate:0 -50%; width:54px; height:54px; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(103,232,249,.55); color:#a5f3fc; background:rgba(15,31,49,.9); box-shadow:0 10px 35px rgba(0,0,0,.3),0 0 22px rgba(34,211,238,.12); backdrop-filter:blur(12px); cursor:pointer; transition:transform .22s ease,background .22s ease,border-color .22s ease; }
+        .floating-appreciation i { font-size:1.25rem; transition:transform .22s ease,color .22s ease; }
+        .floating-appreciation:hover { transform:scale(1.08); background:rgba(8,145,178,.28); border-color:#67e8f9; }
+        .floating-appreciation:hover i { transform:scale(1.12); color:#fda4af; }
+        .floating-appreciation.is-sending { opacity:.65; cursor:wait; }
+        .floating-appreciation.is-loved i { color:#fb7185; animation:heartPop .42s ease; }
+        .floating-appreciation-hint { position:absolute; right:66px; white-space:nowrap; border:1px solid rgba(103,232,249,.2); border-radius:999px; padding:.35rem .65rem; color:#c8eaf3; background:rgba(10,20,34,.94); font:500 .68rem 'IBM Plex Mono',monospace; opacity:0; translate:6px 0; pointer-events:none; transition:opacity .2s ease,translate .2s ease; }
+        .floating-appreciation:hover .floating-appreciation-hint,.floating-appreciation:focus-visible .floating-appreciation-hint { opacity:1; translate:0 0; }
+        @keyframes heartPop { 0%{transform:scale(1)} 45%{transform:scale(1.35)} 100%{transform:scale(1)} }
+        @media(max-width:767px){.floating-appreciation{top:auto;bottom:22px;right:16px;translate:0 0;width:50px;height:50px}.floating-appreciation-hint{display:none}}
+        @media(prefers-reduced-motion:reduce){.floating-appreciation,.floating-appreciation *{transition:none!important;animation:none!important}}
+
+ 
+        #home { isolation:isolate; overflow:hidden; }
+        #home::before { content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--pointer-x,72%) var(--pointer-y,38%),rgba(34,211,238,.11),transparent 68%),linear-gradient(120deg,transparent 35%,rgba(30,64,92,.12)); }
+        #home::after { content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(148,163,184,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.11) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 85%); }
+        .hero-eyebrow{display:flex;align-items:center;gap:.55rem;margin-bottom:1.3rem;color:#9fb4c7;font:600 .68rem 'IBM Plex Mono',monospace;letter-spacing:.13em}
+        .hero-status-dot,.architecture-live i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 12px rgba(52,211,153,.75);display:inline-block}
+        .hero-location{color:#647f95}
+        #home h1.hero-title{font:700 clamp(3.1rem,6.4vw,5.4rem)/.99 'DM Sans',sans-serif;letter-spacing:-.075em;color:#edf7fc}
+        .hero-title-line{display:block;overflow:hidden;animation:heroRise .8s cubic-bezier(.2,.8,.2,1) both}
+        .hero-title-line:nth-child(2){animation-delay:.12s}.hero-title-line:nth-child(3){animation-delay:.24s}
+        .hero-title-accent{color:#67e8f9}.hero-title-period{color:#f0ab83}
+        .hero-subtitle{font:600 .95rem 'IBM Plex Mono',monospace!important;letter-spacing:.13em;color:#9fb4c7}
+        @keyframes heroRise{from{opacity:0;transform:translateY(34px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+        .hero-architecture{width:min(100%,440px);margin:2rem auto 0;padding:1rem 1.1rem .85rem;border-color:rgba(103,232,249,.22);background:linear-gradient(145deg,rgba(12,28,44,.9),rgba(9,18,31,.82));box-shadow:0 18px 60px rgba(0,0,0,.24),0 0 35px rgba(34,211,238,.055)}
+        .architecture-heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:#8198aa;font:600 .57rem 'IBM Plex Mono',monospace;letter-spacing:.1em;margin-bottom:1rem}
+        .architecture-live{color:#7dd3b0;display:flex;align-items:center;gap:.4rem;font-size:.52rem}.architecture-live i{width:5px;height:5px}
+        .architecture-flow{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;align-items:center;gap:.25rem}
+        .architecture-node{min-width:0;display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.7rem .25rem;border:1px solid rgba(103,232,249,.22);border-radius:.65rem;background:rgba(18,43,62,.62);color:#67e8f9}
+        .architecture-node i{font-size:1rem}.architecture-node b{font:600 .67rem 'DM Sans',sans-serif;color:#e2f4fa}.architecture-node small{font:.49rem 'IBM Plex Mono',monospace;color:#819caf;white-space:nowrap}
+        .architecture-connector{height:1px;background:linear-gradient(90deg,rgba(103,232,249,.15),#67e8f9,rgba(103,232,249,.15));position:relative}
+        .architecture-connector:after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-top:1px solid #67e8f9;border-right:1px solid #67e8f9;transform:rotate(45deg)}
+        .architecture-branches{display:flex;justify-content:space-around;gap:.4rem;margin-top:.8rem;padding-top:.75rem;border-top:1px dashed rgba(148,163,184,.16)}
+        .architecture-branches span{display:flex;align-items:center;gap:.3rem;color:#91aabd;font:.52rem 'IBM Plex Mono',monospace;white-space:nowrap}.architecture-branches i{color:#67e8f9}
+        .architecture-caption{text-align:center;margin-top:.75rem;color:#526b7f;font:.52rem 'IBM Plex Mono',monospace;letter-spacing:.22em}
+        .appreciation-burst{position:fixed;z-index:120;pointer-events:none;width:1px;height:1px}
+        .appreciation-particle{position:absolute;left:0;top:0;color:#fb7185;font-size:clamp(17px,2vw,25px);line-height:1;text-shadow:0 2px 12px rgba(251,113,133,.42);animation:appreciationFly 920ms cubic-bezier(.16,.7,.25,1) forwards;will-change:transform,opacity}
+        .appreciation-particle:nth-child(3n){color:#fda4af;font-size:20px}.appreciation-particle:nth-child(4n){color:#f9a8d4;font-size:16px}
+        @keyframes appreciationFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(0)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(var(--spin))}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.65) rotate(calc(var(--spin)*2))}}
+        @media(max-width:767px){#home h1.hero-title{font-size:clamp(3rem,13vw,4.25rem)}.hero-architecture{max-width:390px;margin-top:1.5rem}.architecture-node small{font-size:.44rem}.hero-eyebrow{font-size:.58rem}}
+        @media(prefers-reduced-motion:reduce){.hero-title-line{animation:none;opacity:1;transform:none;filter:none}.appreciation-burst{display:none}}
+
+    
+        /* Journey cards: concise career narrative with sector-specific corner marks */
+        .journey-list{display:grid;gap:1.15rem;max-width:920px;margin:0 auto}
+        .journey-card{position:relative;overflow:hidden;padding:1.65rem 1.8rem;border-left:3px solid rgba(103,232,249,.7);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+        .journey-card:hover{transform:translateY(-4px);border-color:rgba(103,232,249,.55);box-shadow:0 20px 48px rgba(0,0,0,.2)}
+        .journey-sector-icon{position:absolute;right:1.35rem;top:1.25rem;width:66px;height:66px;border:1px solid rgba(103,232,249,.2);border-radius:1rem;background:linear-gradient(145deg,rgba(34,211,238,.11),rgba(15,23,42,.2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;color:#67e8f9}
+        .journey-sector-icon i{font-size:1.35rem}
+        .journey-sector-icon span{font:600 .48rem 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#8da9bb}
+        .journey-company-kicker{font:600 .63rem 'IBM Plex Mono',monospace;letter-spacing:.15em;color:#7f9bad;margin-bottom:.55rem;padding-right:78px}
+        .journey-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding-right:78px}
+        .journey-heading h3{font:600 1.35rem 'DM Sans',sans-serif;color:#f0f8fc;margin:0}
+        .journey-role{color:#67e8f9;font-size:.84rem;margin-top:.25rem}
+        .journey-current{flex:none;border:1px solid rgba(52,211,153,.32);border-radius:999px;padding:.22rem .55rem;color:#6ee7b7;font:600 .57rem 'IBM Plex Mono',monospace;letter-spacing:.1em}
+        .journey-summary{color:#c1cfdb;margin:1rem 0 .65rem;line-height:1.7;max-width:760px}
+        .journey-highlights{list-style:none;padding:0;margin:.7rem 0 1rem;display:grid;gap:.48rem}
+        .journey-highlights li{position:relative;padding-left:1.1rem;color:#9fb0c2;font-size:.88rem;line-height:1.65}
+        .journey-highlights li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:#67e8f9;box-shadow:0 0 8px rgba(103,232,249,.45)}
+        .journey-tags{display:flex;flex-wrap:wrap;gap:.42rem}
+        .journey-tags span{border:1px solid rgba(103,232,249,.16);background:rgba(103,232,249,.055);color:#b9dce8;border-radius:999px;padding:.28rem .58rem;font:500 .65rem 'IBM Plex Mono',monospace}
+        .journey-promotion{display:inline-flex;align-items:center;gap:.45rem;margin-top:1rem;color:#8da9bb;font-size:.73rem}
+        .journey-promotion i{color:#6ee7b7}
+        @media(max-width:640px){.journey-card{padding:1.25rem}.journey-sector-icon{width:50px;height:50px;right:1rem;top:1rem;border-radius:.8rem}.journey-sector-icon i{font-size:1.05rem}.journey-sector-icon span{font-size:.4rem}.journey-heading{padding-right:58px;display:block}.journey-heading h3{font-size:1.12rem}.journey-current{display:inline-flex;margin-top:.45rem}.journey-company-kicker{padding-right:58px}.journey-summary{font-size:.9rem}}
+
+    
+        /* Appreciation tooltip swaps copy on hover without changing the success state */
+        .floating-appreciation:hover .floating-appreciation-hint,
+        .floating-appreciation:focus-visible .floating-appreciation-hint{font-size:0}
+        .floating-appreciation:hover .floating-appreciation-hint::after,
+        .floating-appreciation:focus-visible .floating-appreciation-hint::after{content:"Like you";font:500 .68rem 'IBM Plex Mono',monospace}
+
+    
+.section-kicker{text-align:center;color:#7895a8;font:600 .65rem 'IBM Plex Mono',monospace;letter-spacing:.2em;margin-bottom:.75rem}
+.about-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:1.15rem}
+.about-story{padding:clamp(1.4rem,3vw,2.3rem);border-radius:1.1rem}.about-overline,.education-topline,.education-subheading{font:600 .65rem 'IBM Plex Mono',monospace;letter-spacing:.15em;color:#7dd3fc}
+.about-overline i{margin-right:.45rem}.about-story h3{font:600 clamp(1.45rem,2.6vw,2rem) 'DM Sans',sans-serif;color:#eff8ff;line-height:1.25;max-width:650px;margin:1rem 0}
+.about-story>p{color:#aebdca;line-height:1.85;font-size:.93rem;margin:.8rem 0}.about-focus{border-top:1px solid rgba(125,211,252,.16);margin-top:1.5rem;padding-top:1.15rem}
+.about-focus>span{font:600 .6rem 'IBM Plex Mono',monospace;letter-spacing:.15em;color:#7895a8}.about-focus>div{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+.about-focus b{font-size:.72rem;font-weight:500;color:#c5e7f1;border:1px solid rgba(125,211,252,.18);background:rgba(125,211,252,.06);padding:.4rem .65rem;border-radius:999px}
+.about-side{display:flex;flex-direction:column;gap:.75rem}.about-fact{display:flex;align-items:flex-start;gap:.85rem;padding:1rem 1.05rem;border-radius:.9rem;flex:1}
+.about-fact-icon,.exchange-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:.7rem;background:rgba(34,211,238,.1);color:#67e8f9}
+.about-fact b{display:block;color:#dceaf2;font-size:.82rem;margin:.05rem 0 .25rem}.about-fact p{color:#91a5b5;font-size:.75rem;line-height:1.55;margin:0}
+.about-note{display:flex;align-items:center;gap:.6rem;padding:.6rem .25rem;color:#8299aa;font-size:.72rem}.about-note i{color:#67e8f9}
+.education-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem}.education-primary{padding:1.6rem;border-radius:1rem}
+.education-topline{display:flex;justify-content:space-between;gap:1rem;color:#82a0b2}.education-topline i{color:#67e8f9;margin-right:.4rem}
+.education-primary h3{font:600 1.45rem 'DM Sans',sans-serif;color:#f0f8fc;margin:1.35rem 0 .2rem}.education-degree{color:#9fb4c3;font-size:.88rem}
+.education-score{display:flex;align-items:center;gap:1rem;margin:1.5rem 0;padding:1rem;background:rgba(34,211,238,.055);border:1px solid rgba(103,232,249,.14);border-radius:.85rem}
+.education-score>strong{font:600 2.2rem 'DM Sans',sans-serif;color:#67e8f9;white-space:nowrap}.education-score>strong span{font-size:1rem;color:#8ba4b5}
+.education-score b,.education-score small{display:block}.education-score b{font-size:.82rem;color:#e1edf4}.education-score small{font-size:.7rem;color:#91a5b5;margin-top:.2rem}
+.education-highlights{display:flex;flex-wrap:wrap;gap:.55rem}.education-highlights span{font-size:.7rem;color:#a9c5d2;border:1px solid rgba(125,211,252,.15);padding:.45rem .6rem;border-radius:.6rem}
+.education-highlights i{color:#67e8f9;margin-right:.35rem}.education-exchanges{display:flex;flex-direction:column;gap:.7rem}.education-subheading{padding:.2rem .1rem .35rem;color:#82a0b2}
+.exchange-card{display:flex;gap:.85rem;align-items:flex-start;padding:1rem;border-radius:.9rem;flex:1}.exchange-card h3{font-size:.85rem;line-height:1.45;color:#e4eff5;font-weight:600}
+.exchange-card p{font-size:.74rem;color:#a2b6c4;margin:.25rem 0}.exchange-card time{font:500 .62rem 'IBM Plex Mono',monospace;color:#6e91a5}
+.cert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.cert-card{display:flex;align-items:center;gap:.9rem;padding:1rem 1.1rem;border-radius:.9rem;text-decoration:none;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.cert-card:hover{transform:translateY(-3px);border-color:rgba(103,232,249,.48);background:rgba(15,35,52,.86)}
+.cert-icon{width:42px;height:42px;flex:none;border-radius:.75rem;display:grid;place-items:center;font-size:1.15rem}.cert-icon.aws{background:rgba(251,191,36,.1);color:#fbbf24}.cert-icon.azure{background:rgba(96,165,250,.1);color:#60a5fa}.cert-icon.scrum{background:rgba(103,232,249,.1);color:#67e8f9}.cert-icon.leadership{background:rgba(167,139,250,.1);color:#a78bfa}
+.cert-content{min-width:0;display:flex;flex-direction:column;gap:.18rem;flex:1}.cert-content b{font-size:.8rem;line-height:1.45;color:#e5f0f6}.cert-content small{font-size:.68rem;color:#91a8b8}.cert-content time{font:500 .6rem 'IBM Plex Mono',monospace;color:#6f91a5;margin-top:.15rem}
+.cert-link{font-size:.7rem;color:#66899e;align-self:flex-start;margin-top:.2rem}.cert-footnote{text-align:center;color:#71899a;font-size:.68rem;margin-top:1.1rem}.cert-footnote i{margin-right:.35rem}
+.nav-items{gap:clamp(.65rem,1.2vw,1.2rem)}.nav-link{font-size:.76rem;white-space:nowrap}
+@media(max-width:900px){.nav-items{gap:.55rem}.nav-link{font-size:.68rem}}
+@media(max-width:767px){.about-layout,.education-grid{grid-template-columns:1fr}.cert-grid{grid-template-columns:1fr}.about-side{display:grid;grid-template-columns:1fr 1fr}.about-note{grid-column:1/-1}.education-topline{font-size:.58rem}}
+@media(max-width:480px){.about-side{grid-template-columns:1fr}.about-note{grid-column:auto}.about-story,.education-primary{padding:1.2rem}.cert-card{padding:.85rem}}
+@media(prefers-reduced-motion:reduce){.cert-card{transition:none}.cert-card:hover{transform:none}}
+
+
+        /* Subtle avatar interaction — playful on hover, professional at rest */
+        .hero-avatar-wrap { position:relative; display:inline-flex; border-radius:50%; perspective:900px; }
+        .hero-avatar-wrap::before { content:""; position:absolute; inset:-7px; border:1px solid rgba(103,232,249,.2); border-radius:50%; opacity:.7; transition:inset .35s ease,opacity .35s ease,border-color .35s ease; pointer-events:none; }
+        .hero-avatar { position:relative; transform:rotate(0) scale(1); transform-origin:center; transition:transform .42s cubic-bezier(.2,.8,.2,1),box-shadow .42s ease,border-color .42s ease; will-change:transform; }
+        .hero-avatar-wrap:hover::before { inset:-11px; opacity:1; border-color:rgba(103,232,249,.55); }
+        .hero-avatar-wrap:hover .hero-avatar { transform:rotate(3deg) scale(1.025); border-color:rgba(103,232,249,.75); box-shadow:0 28px 75px rgba(0,0,0,.35),0 0 28px rgba(103,232,249,.12); }
+        @media(prefers-reduced-motion:reduce) { .hero-avatar,.hero-avatar-wrap::before { transition:none!important; } .hero-avatar-wrap:hover .hero-avatar { transform:none; } }
+
+
+/* Spotify soundtrack */
+.soundtrack-shell{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:2rem;align-items:center;padding:clamp(1.25rem,3vw,2.25rem)}
+.soundtrack-eyebrow{display:flex;align-items:center;gap:.55rem;color:#9fb4c7;font:600 .68rem 'IBM Plex Mono',monospace;letter-spacing:.16em}.soundtrack-eyebrow i{color:#1ed760;font-size:1rem}
+.soundtrack-title{margin:1rem 0 .8rem;color:#edf7fc;font:600 clamp(1.65rem,3vw,2.35rem)/1.15 'DM Sans',sans-serif;letter-spacing:-.045em}
+.soundtrack-description{max-width:28rem;color:#aebdca;font-size:.94rem;line-height:1.8}
+.soundtrack-meta{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.25rem 0 1.5rem}.soundtrack-meta span{border:1px solid rgba(148,163,184,.18);border-radius:999px;padding:.38rem .7rem;color:#aebdca;font:500 .66rem 'IBM Plex Mono',monospace}
+.spotify-link{display:inline-flex;align-items:center;gap:.6rem;border-radius:999px;padding:.75rem 1.05rem;background:#1ed760;color:#07140b;font-size:.82rem;font-weight:700;transition:transform .2s ease,background .2s ease}.spotify-link:hover{transform:translateY(-2px);background:#42e477}
+.spotify-frame-wrap{overflow:hidden;border:1px solid rgba(148,163,184,.18);border-radius:1rem;background:#121212;box-shadow:0 20px 50px rgba(0,0,0,.2)}.spotify-frame{display:block;width:100%;height:352px;border:0}.soundtrack-note{margin:.75rem .15rem 0;color:#71869a;font-size:.7rem;line-height:1.6}
+@media(max-width:767px){.soundtrack-shell{grid-template-columns:1fr;gap:1.25rem;padding:1.2rem}.spotify-frame{height:352px}}
+@media(prefers-reduced-motion:reduce){.spotify-link{transition:none}.spotify-link:hover{transform:none}}
+
+/* Consistent hover treatment for the About, Education, Soundtrack and Guestbook surfaces */
+.section-hover-card{position:relative;transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .32s ease,box-shadow .32s ease,background .32s ease;will-change:transform}
+.section-hover-card:hover,.section-hover-card:focus-within{transform:translateY(-5px);border-color:rgba(103,232,249,.48);background:rgba(15,35,52,.84);box-shadow:0 20px 48px rgba(0,0,0,.2),0 0 24px rgba(34,211,238,.045)}
+@media(hover:none){.section-hover-card:hover{transform:none;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.section-hover-card{transition:none;will-change:auto}.section-hover-card:hover,.section-hover-card:focus-within{transform:none}}
+</style>
+</head>
+<body>
+    <!-- Space Background -->
+    <div id="reading-progress" aria-hidden="true"></div>
+    <div class="space-bg">
+        <div class="stars"></div>
+        <div class="meteor" style="top: 50px; left: -100px; animation-delay: 1s;"></div>
+        <div class="meteor" style="top: 30%; left: -200px; animation-delay: 3s;"></div>
+        <div class="meteor" style="top: 80%; left: -150px; animation-delay: 5s;"></div>
+        <div class="meteor" style="top: 60%; left: -300px; animation-delay: 7s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full glass-nav shadow-sm z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-cyan-400">Hii, Have a nice day</span>
+                </div>
+                <div class="hidden md:flex items-center nav-items">
+<a href="#home" class="nav-link text-gray-300 hover:text-cyan-400 transition">Home</a><a href="#about" class="nav-link text-gray-300 hover:text-cyan-400 transition">About</a><a href="#experience" class="nav-link text-gray-300 hover:text-cyan-400 transition">Journey</a><a href="#projects" class="nav-link text-gray-300 hover:text-cyan-400 transition">Selected Work</a><a href="#skills" class="nav-link text-gray-300 hover:text-cyan-400 transition">Skills</a><a href="#education" class="nav-link text-gray-300 hover:text-cyan-400 transition">Education</a><a href="#licenses" class="nav-link text-gray-300 hover:text-cyan-400 transition">Certifications</a><a href="#music" class="nav-link text-gray-300 hover:text-cyan-400 transition">Chill</a>
+</div>
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="text-gray-300 hover:text-cyan-400">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+<a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Home</a><a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">About</a><a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Journey</a><a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Selected Work</a><a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Skills</a><a href="#education" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Education</a><a href="#licenses" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Certifications</a><a href="#music" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-800">Chill</a></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 animate-fade-in">
+                    <div class="hero-eyebrow"><span class="hero-status-dot"></span> SENIOR SOFTWARE ENGINEER <span class="hero-location">· HCMC, VIETNAM</span></div>
+                    <h1 class="hero-title mb-4" aria-label="Hi, I'm Kha Phan"><span class="hero-title-line">Engineering</span><span class="hero-title-line hero-title-accent">systems that</span><span class="hero-title-line">scale<span class="hero-title-period">.</span></span></h1>
+                    <h2 class="hero-subtitle mb-5">HI, I'M <span class="text-cyan-300">KHA PHAN</span></h2>
+                    <p class="text-gray-400 mb-8 text-lg max-w-lg">Senior Software Engineer with 7 years of experience across backend development, cloud platforms and production reliability. I build dependable services, event-driven workflows and systems designed for real-world scale.</p>
+                    <div class="flex space-x-4">
+                        <a href="#contact" class="bg-cyan-600 hover:bg-cyan-700 text-white px-6 py-3 rounded-lg font-medium transition shadow-lg flex items-center">
+                            <i class="fas fa-paper-plane mr-2"></i> Contact Me
+                        </a>
+                        <a href="#about" class="border border-cyan-400 text-cyan-400 hover:bg-gray-800 px-6 py-3 rounded-lg font-medium transition flex items-center">
+                            <i class="fas fa-user-astronaut mr-2"></i> About Me
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center animate-fade-in delay-100">
+                    <div class="relative">
+                        <div class="hero-avatar-wrap">
+                            <img src="assets/images/avt.jpeg"
+                                 alt="Kha Phan"
+                                 class="hero-avatar w-64 h-64 md:w-80 md:h-80 rounded-full object-cover border-4 border-gray-800 shadow-xl">
+                        </div>
+                        <div class="hero-architecture glass-card" aria-label="Illustrative backend system architecture">
+                            <div class="architecture-heading"><span>REFERENCE ARCHITECTURE</span><span class="architecture-live"><i></i> EVENT-DRIVEN</span></div>
+                            <div class="architecture-flow">
+                                <div class="architecture-node"><i class="fas fa-globe"></i><b>API</b><small>Client / REST</small></div><span class="architecture-connector"></span>
+                                <div class="architecture-node"><i class="fas fa-gears"></i><b>Services</b><small>Python · Java</small></div><span class="architecture-connector"></span>
+                                <div class="architecture-node"><i class="fas fa-diagram-project"></i><b>Events</b><small>SQS · Kafka</small></div>
+                            </div>
+                            <div class="architecture-branches"><span><i class="fas fa-database"></i> RDS / NoSQL</span><span><i class="fas fa-cloud"></i> AWS</span><span><i class="fas fa-chart-line"></i> Observability</span></div>
+                            <div class="architecture-caption">DESIGN · BUILD · OPERATE</div>
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 bg-cyan-500 text-gray-900 p-3 rounded-full shadow-lg">
+                            <i class="fas fa-rocket text-xl mr-2"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-kicker">A LITTLE ABOUT HOW I WORK</div><h2 class="text-3xl font-bold text-center mb-4 text-cyan-400">ABOUT ME</h2>
+      <p class="text-gray-400 text-center max-w-2xl mx-auto mb-12">A backend engineer with a practical mindset — curious about how things work, and thoughtful about how they run in production.</p>
+      <div class="about-layout"><article class="glass-card about-story section-hover-card"><div class="about-overline"><i class="fas fa-code"></i> ENGINEERING APPROACH</div>
+        <h3>Building software that works well — and keeps working.</h3>
+        <p>I'm a Senior Software Engineer with 7 years of experience building backend services and working with cloud-based platforms. My work has covered banking, iGaming, mobile products and telecommunications.</p>
+        <p>I enjoy turning complex requirements into maintainable services: designing APIs, connecting systems through asynchronous messaging, and making sure the result is observable, reliable and supportable in production.</p>
+        <p>Alongside application development, I've worked hands-on with cloud infrastructure, CI/CD, containers, deployment troubleshooting and production reliability. That operational perspective helps me consider the full lifecycle — from design and implementation to release and support.</p>
+        <div class="about-focus"><span>WHAT I FOCUS ON</span><div><b>Backend engineering</b><b>Distributed systems</b><b>Cloud & reliability</b></div></div></article>
+        <aside class="about-side"><div class="glass-card about-fact section-hover-card"><span class="about-fact-icon"><i class="fas fa-layer-group"></i></span><div><b>End-to-end perspective</b><p>From API design and data flows to deployment and production support.</p></div></div>
+        <div class="glass-card about-fact section-hover-card"><span class="about-fact-icon"><i class="fas fa-diagram-project"></i></span><div><b>Event-driven thinking</b><p>Experience with asynchronous workflows, messaging and service integration.</p></div></div>
+        <div class="glass-card about-fact section-hover-card"><span class="about-fact-icon"><i class="fas fa-people-group"></i></span><div><b>Collaborative delivery</b><p>Comfortable learning across domains and working with teams to solve practical problems.</p></div></div>
+        <div class="about-note"><i class="fas fa-compass"></i><span>Always learning. Prefer simple solutions that solve the right problem.</span></div></aside></div></div></section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-16 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-kicker">THE PATH SO FAR</div>
+            <h2 class="text-3xl font-bold text-center mb-4 text-cyan-400 animate-fade-in">MY JOURNEY</h2>
+            <p class="text-gray-400 text-center max-w-2xl mx-auto mb-12">Different domains, different challenges — one continuous focus on building dependable software and systems.</p>
+
+            <div class="journey-list">
+                <article class="glass-card journey-card animate-fade-in delay-100">
+                    <div class="journey-sector-icon" aria-label="Banking" title="Banking"><i class="fas fa-building-columns" aria-hidden="true"></i><span>BANKING</span></div>
+                    <div class="journey-company-kicker">01 / FINANCIAL SERVICES</div>
+                    <div class="journey-heading">
+                        <div>
+                            <h3>NAB Innovation Centre Vietnam</h3>
+                            <p class="journey-role">Senior Software Engineer · Jan 2024 – Present</p>
+                        </div>
+                        <span class="journey-current">CURRENT</span>
+                    </div>
+                    <p class="journey-summary">Working on enterprise banking platforms, combining backend engineering with hands-on platform and reliability experience.</p>
+                    <ul class="journey-highlights">
+                        <li>Contribute to microservices and event-driven compliance workflows, coordinating asynchronous interactions between internal services and external systems.</li>
+                        <li>Work with distributed patterns and AWS services including Lambda, SQS, SNS, RDS and DynamoDB, with a focus on reliable service orchestration.</li>
+                        <li>Bring operational ownership into delivery through CI/CD, containers, deployment troubleshooting, observability and production support.</li>
+                    </ul>
+                    <div class="journey-tags"><span>Python</span><span>Java</span><span>AWS</span><span>Lambda · SQS · SNS</span><span>Docker · Kubernetes</span><span>CI/CD</span><span>Splunk</span><span>Vault</span></div>
+                    <div class="journey-promotion"><i class="fas fa-arrow-up" aria-hidden="true"></i> Promoted from Software Engineer (Feb 2023 – Dec 2023)</div>
+                </article>
+
+                <article class="glass-card journey-card animate-fade-in delay-200">
+                    <div class="journey-sector-icon" aria-label="iGaming" title="iGaming"><i class="fas fa-dice" aria-hidden="true"></i><span>iGAMING</span></div>
+                    <div class="journey-company-kicker">02 / TRUST & RISK</div>
+                    <div class="journey-heading">
+                        <div>
+                            <h3>GeoComply</h3>
+                            <p class="journey-role">Software Engineer · Jul 2021 – Jan 2023</p>
+                        </div>
+                    </div>
+                    <p class="journey-summary">Developed anti-fraud capabilities for an iGaming platform, contributing to backend services that support trust, risk controls and platform integrity.</p>
+                    <ul class="journey-highlights">
+                        <li>Built and maintained Python services and APIs using Django and Flask.</li>
+                        <li>Worked with asynchronous task processing and message queues using Celery and RabbitMQ.</li>
+                        <li>Used relational, document and search technologies including MySQL, MongoDB and Elasticsearch.</li>
+                    </ul>
+                    <div class="journey-tags"><span>Python</span><span>Django · Flask</span><span>Celery</span><span>RabbitMQ</span><span>MySQL</span><span>MongoDB</span><span>Elasticsearch</span><span>Docker</span></div>
+                </article>
+
+                <article class="glass-card journey-card animate-fade-in delay-300">
+                    <div class="journey-sector-icon" aria-label="Mobile applications" title="Mobile applications"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i><span>MOBILE</span></div>
+                    <div class="journey-company-kicker">03 / PRODUCT BUILDING</div>
+                    <div class="journey-heading">
+                        <div>
+                            <h3>Startup · Freelance</h3>
+                            <p class="journey-role">Software Engineer · Oct 2021 – Dec 2022</p>
+                        </div>
+                    </div>
+                    <p class="journey-summary">Designed and built social mobile applications, gaining product-oriented experience across application development and service integration.</p>
+                    <ul class="journey-highlights">
+                        <li>Worked across mobile application development and backend service components.</li>
+                        <li>Used Java, Flutter and AWS while integrating services through a microservices approach.</li>
+                    </ul>
+                    <div class="journey-tags"><span>Java</span><span>Flutter</span><span>AWS</span><span>Microservices</span><span>Ignite</span></div>
+                </article>
+
+                <article class="glass-card journey-card animate-fade-in delay-300">
+                    <div class="journey-sector-icon" aria-label="Telecommunications" title="Telecommunications"><i class="fas fa-tower-broadcast" aria-hidden="true"></i><span>TELECOM</span></div>
+                    <div class="journey-company-kicker">04 / CONNECTIVITY</div>
+                    <div class="journey-heading">
+                        <div>
+                            <h3>DEK Technologies</h3>
+                            <p class="journey-role">Software Engineer · May 2019 – Jun 2021</p>
+                        </div>
+                    </div>
+                    <p class="journey-summary">Maintained and developed features for telecommunications systems, while supporting service teams with deployment environments.</p>
+                    <ul class="journey-highlights">
+                        <li>Contributed to software feature development and maintenance in a telecom environment.</li>
+                        <li>Helped service teams prepare and troubleshoot environments used to deploy services.</li>
+                        <li>Worked with Python and engineering tools such as Gerrit, JFrog Artifactory and VMware.</li>
+                    </ul>
+                    <div class="journey-tags"><span>Python</span><span>Gerrit</span><span>JFrog Artifactory</span><span>VMware</span><span>CEE</span></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+
+    <!-- Selected work: practical engineering stories, not just a technology list -->
+    <section id="projects" class="py-16 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-kicker">A FEW THINGS I'VE WORKED ON</div>
+            <h2 class="text-3xl font-bold text-center mb-4 text-cyan-400">SELECTED WORK</h2>
+            <p class="text-gray-400 text-center max-w-2xl mx-auto mb-12">A little more context behind the systems and tools I enjoy building. Some details are intentionally high-level to respect confidentiality.</p>
+            <div class="grid md:grid-cols-2 gap-6">
+                <article class="glass-card project-card p-7 rounded-xl animate-fade-in">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="project-index">01 / BANKING</span>
+                        <i class="fas fa-diagram-project text-cyan-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Event-driven compliance platform</h3>
+                    <p class="text-gray-300 leading-relaxed mb-5">Contributed to a banking microservices platform that orchestrates compliance-engine workflows. Worked with asynchronous messaging and distributed transaction patterns to connect internal services and external systems reliably.</p>
+                    <div class="project-outcome"><i class="fas fa-check-circle mr-2"></i>Engineering focus: reliable workflows, service integration and operational resilience</div>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="project-tag">AWS Lambda</span><span class="project-tag">SQS / SNS</span><span class="project-tag">Saga pattern</span><span class="project-tag">RDS</span><span class="project-tag">DynamoDB</span>
+                    </div>
+                </article>
+                <article class="glass-card project-card p-7 rounded-xl animate-fade-in delay-100">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="project-index">02 / AI & BACKEND</span>
+                        <i class="fas fa-route text-cyan-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">AI travel recommendation service</h3>
+                    <p class="text-gray-300 leading-relaxed mb-5">Built a FastAPI application that generates travel recommendations with the OpenAI API. Long-running work is handled asynchronously by Kafka workers, with task state persisted for users to retrieve results later.</p>
+                    <div class="project-outcome"><i class="fas fa-check-circle mr-2"></i>Engineering focus: API design, background processing and task lifecycle management</div>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="project-tag">Python 3.11</span><span class="project-tag">FastAPI</span><span class="project-tag">OpenAI API</span><span class="project-tag">Kafka</span><span class="project-tag">MongoDB</span><span class="project-tag">Docker Compose</span>
+                    </div>
+                </article>
+                <article class="glass-card project-card p-7 rounded-xl animate-fade-in delay-200">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="project-index">03 / PLATFORM</span>
+                        <i class="fas fa-cloud text-cyan-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Delivery & production operations</h3>
+                    <p class="text-gray-300 leading-relaxed mb-5">Alongside backend development, worked across CI/CD, containerization, deployment troubleshooting, observability and production support. This platform experience helps me design services with their operational lifecycle in mind.</p>
+                    <div class="project-outcome"><i class="fas fa-check-circle mr-2"></i>Engineering focus: build, ship, observe and support production systems</div>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="project-tag">Docker</span><span class="project-tag">Kubernetes</span><span class="project-tag">AWS</span><span class="project-tag">Jenkins</span><span class="project-tag">GitHub Actions</span><span class="project-tag">Splunk</span>
+                    </div>
+                </article>
+                <article class="glass-card project-card p-7 rounded-xl animate-fade-in delay-300">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="project-index">04 / CONTINUOUS LEARNING</span>
+                        <i class="fas fa-flask text-cyan-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Personal engineering lab</h3>
+                    <p class="text-gray-300 leading-relaxed mb-5">A space for small experiments, technical notes and learning projects — from Python backend patterns to AI-assisted development. I use it to turn concepts into working software and document what I learn.</p>
+                    <div class="project-outcome"><i class="fas fa-check-circle mr-2"></i>Engineering focus: curiosity, hands-on learning and sharing practical knowledge</div>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="project-tag">Python</span><span class="project-tag">System design</span><span class="project-tag">LLM APIs</span><span class="project-tag">Automation</span>
+                    </div>
+                </article>
+            </div>
+            <p class="text-xs text-gray-500 mt-6 text-center">Project descriptions are deliberately kept at a non-confidential level. Technologies reflect hands-on work or personal implementation, not necessarily every production system.</p>
+        </div>
+    </section>
+
+<!-- Skills Section -->
+    <section id="skills" class="py-16 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-kicker">THE TOOLS BEHIND THE SYSTEMS</div>
+            <h2 class="text-3xl font-bold text-center mb-4 text-cyan-400">TECHNICAL SKILLS</h2>
+            <p class="text-gray-400 text-center max-w-2xl mx-auto mb-12">A practical toolkit across backend engineering, cloud platforms and production systems — built through hands-on work.</p>
+
+            <div class="skill-showcase-grid">
+                <article class="skill-showcase glass-card" data-skill-reveal>
+                    <div class="skill-card-top"><span class="skill-card-index">01 / BACKEND</span><i class="fas fa-terminal skill-card-icon"></i></div>
+                    <div class="skill-visual terminal-visual" aria-hidden="true">
+                        <div class="terminal-head"><span></span><span></span><span></span><small>backend.py</small></div>
+                        <div class="terminal-code"><b>async def</b> process_event():</div>
+                        <div class="terminal-code indent"><i>await</i> publish(message)</div>
+                        <div class="terminal-code indent"><em>return</em> response<span class="terminal-cursor"></span></div>
+                    </div>
+                    <h3>Backend & APIs</h3>
+                    <p>Building reliable services, APIs and asynchronous workflows.</p>
+                    <div class="skill-chip-list"><span>Python</span><span>Java</span><span>Bash</span><span>JavaScript</span><span>React</span><span>FastAPI</span><span>Django</span><span>Flask</span><span>REST APIs</span><span>GraphQL</span><span>Microservices</span><span>Celery</span><span>AsyncIO</span><span>OpenAI API</span><span>Vertex AI API</span><span>JWT</span></div>
+                </article>
+
+                <article class="skill-showcase glass-card" data-skill-reveal>
+                    <div class="skill-card-top"><span class="skill-card-index">02 / CLOUD</span><i class="fas fa-cloud skill-card-icon"></i></div>
+                    <div class="skill-visual cloud-visual" aria-hidden="true">
+                        <div class="cloud-core"><i class="fas fa-cloud"></i></div>
+                        <span class="cloud-node node-a">AWS</span><span class="cloud-node node-b">CI/CD</span><span class="cloud-node node-c">K8s</span>
+                        <span class="cloud-link link-a"></span><span class="cloud-link link-b"></span><span class="cloud-link link-c"></span>
+                    </div>
+                    <h3>Cloud & Platform</h3>
+                    <p>Taking software from local development to production.</p>
+                    <div class="skill-chip-list"><span>AWS</span><span>ECS</span><span>EC2</span><span>EKS</span><span>Lambda</span><span>RDS</span><span>DynamoDB</span><span>S3</span><span>IAM</span><span>CloudWatch</span><span>SQS</span><span>SNS</span><span>Docker</span><span>Kubernetes</span><span>Terraform</span><span>AWS CDK</span><span>Jenkins</span><span>GitHub Actions</span><span>Harness</span><span>Linux</span></div>
+                </article>
+
+                <article class="skill-showcase glass-card" data-skill-reveal>
+                    <div class="skill-card-top"><span class="skill-card-index">03 / DATA</span><i class="fas fa-database skill-card-icon"></i></div>
+                    <div class="skill-visual stream-visual" aria-hidden="true">
+                        <div class="stream-source">API</div><div class="stream-track"><span></span><span></span><span></span></div><div class="stream-target">DB</div>
+                        <div class="stream-caption">EVENT → PROCESS → PERSIST</div>
+                    </div>
+                    <h3>Data & Messaging</h3>
+                    <p>Working with persistent data and event-driven systems.</p>
+                    <div class="skill-chip-list"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Redis</span><span>Elasticsearch</span><span>Kafka</span><span>RabbitMQ</span><span>SQL Optimization</span><span>Data Modeling</span><span>Event-driven Architecture</span><span>Saga Pattern</span></div>
+                </article>
+
+                <article class="skill-showcase glass-card" data-skill-reveal>
+                    <div class="skill-card-top"><span class="skill-card-index">04 / ENGINEERING</span><i class="fas fa-shield-halved skill-card-icon"></i></div>
+                    <div class="skill-visual quality-visual" aria-hidden="true">
+                        <div class="quality-ring"><i class="fas fa-check"></i></div>
+                        <div class="quality-orbit orbit-one"></div><div class="quality-orbit orbit-two"></div>
+                        <span class="quality-label label-one">TEST</span><span class="quality-label label-two">OBSERVE</span><span class="quality-label label-three">SECURE</span>
+                    </div>
+                    <h3>Quality & Reliability</h3>
+                    <p>Keeping services observable, secure and maintainable.</p>
+                    <div class="skill-chip-list"><span>System Design</span><span>Distributed Systems</span><span>CI/CD</span><span>Prometheus</span><span>Grafana</span><span>OpenSearch</span><span>Splunk</span><span>AppDynamics</span><span>Distributed Tracing</span><span>HashiCorp Vault</span><span>SonarQube</span><span>Checkmarx</span><span>Snyk</span><span>DevSecOps</span><span>Observability</span><span>Production Debugging</span></div>
+                </article>
+            </div>
+
+            <p class="skill-footnote"><i class="fas fa-circle-info mr-2"></i>Technologies represent hands-on experience across professional work and personal projects.</p>
+        </div>
+    </section>
+
+
+
+    <section id="education" class="py-20 relative"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-kicker">FOUNDATIONS & EXCHANGE</div><h2 class="text-3xl font-bold text-center mb-4 text-cyan-400">EDUCATION</h2>
+      <p class="text-gray-400 text-center max-w-2xl mx-auto mb-12">A strong academic foundation in technology, complemented by international exchange experiences.</p>
+      <div class="education-grid"><article class="glass-card education-primary section-hover-card"><div class="education-topline"><span><i class="fas fa-graduation-cap"></i> BACHELOR'S DEGREE</span><span>2015 — 2019</span></div>
+        <h3>Can Tho University</h3><p class="education-degree">Information Technology</p>
+        <div class="education-score"><strong>9.1<span>/10</span></strong><div><b>1st in graduating class</b><small>Graduated with the highest academic standing</small></div></div>
+        <div class="education-highlights"><span><i class="fas fa-award"></i> University entrance runner-up</span><span><i class="fas fa-book-open"></i> Recipient of multiple scholarships</span></div></article>
+        <div class="education-exchanges"><div class="education-subheading">INTERNATIONAL EXCHANGE</div>
+        <article class="glass-card exchange-card section-hover-card"><span class="exchange-icon"><i class="fas fa-globe-asia"></i></span><div><h3>King Mongkut's University of Technology North Bangkok</h3><p>Student Exchange · Thailand</p><time>November 2018</time></div></article>
+        <article class="glass-card exchange-card section-hover-card"><span class="exchange-icon"><i class="fas fa-globe-asia"></i></span><div><h3>National Kaohsiung University of Science and Technology</h3><p>Student Exchange · Taiwan</p><time>July 2017</time></div></article></div></div></div></section>
+
+        <!-- License Section -->
+    <section id="licenses" class="py-20 relative"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-kicker">CONTINUOUS LEARNING</div><h2 class="text-3xl font-bold text-center mb-4 text-cyan-400">LICENSES & CERTIFICATIONS</h2>
+      <p class="text-gray-400 text-center max-w-2xl mx-auto mb-12">Credentials across cloud platforms, agile delivery and professional development.</p>
+      <div class="cert-grid">
+        <a class="glass-card cert-card" href="https://www.credly.com/badges/a7658ea4-7fd7-480e-936e-4931d2236d70/public_url" target="_blank" rel="noopener noreferrer"><span class="cert-icon aws"><i class="fab fa-aws"></i></span><span class="cert-content"><b>AWS Certified Solutions Architect – Associate</b><small>Amazon Web Services</small><time>April 2024</time></span><i class="fas fa-arrow-up-right-from-square cert-link"></i></a>
+        <a class="glass-card cert-card" href="https://www.credly.com/badges/d173af1b-e7bb-4fe3-bd3b-e1637ea370ce/public_url" target="_blank" rel="noopener noreferrer"><span class="cert-icon aws"><i class="fab fa-aws"></i></span><span class="cert-content"><b>AWS Certified Cloud Practitioner</b><small>Amazon Web Services</small><time>May 2023</time></span><i class="fas fa-arrow-up-right-from-square cert-link"></i></a>
+        <a class="glass-card cert-card" href="https://www.credly.com/badges/3178a38d-5c99-4643-bbe6-0a4e70006292/public_url" target="_blank" rel="noopener noreferrer"><span class="cert-icon azure"><i class="fab fa-microsoft"></i></span><span class="cert-content"><b>AZ-900: Microsoft Azure Fundamentals</b><small>Microsoft</small><time>March 2023</time></span><i class="fas fa-arrow-up-right-from-square cert-link"></i></a>
+        <a class="glass-card cert-card" href="https://www.credly.com/badges/bf17a97e-9c1b-40d9-9121-b24ce59df6d4/public_url" target="_blank" rel="noopener noreferrer"><span class="cert-icon scrum"><i class="fas fa-arrows-spin"></i></span><span class="cert-content"><b>Professional Scrum Master™ I</b><small>Scrum.org</small><time>May 2022</time></span><i class="fas fa-arrow-up-right-from-square cert-link"></i></a>
+        <a class="glass-card cert-card" href="https://drive.google.com/file/d/1qGPY-kmkadDfEzusz7-8PHeoxFg7IGj3/view" target="_blank" rel="noopener noreferrer"><span class="cert-icon leadership"><i class="fas fa-compass"></i></span><span class="cert-content"><b>Leadership Mindset</b><small>Professional development</small><time>August 2022</time></span><i class="fas fa-arrow-up-right-from-square cert-link"></i></a>
+      </div><p class="cert-footnote"><i class="fas fa-arrow-up-right-from-square"></i> Select a credential to view its verification or certificate.</p></div></section>
+
+    <section id="music" class="py-20 relative" aria-labelledby="soundtrack-title">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-kicker">A LITTLE SPACE BETWEEN THE LINES</div>
+            <h2 id="soundtrack-title" class="text-3xl font-bold text-center mb-4 text-cyan-400">SOUNDTRACK</h2>
+            <p class="text-gray-400 text-center max-w-2xl mx-auto mb-10">A few songs for the moments beyond the code.</p>
+            <div class="glass-card soundtrack-shell section-hover-card">
+                <div>
+                    <div class="soundtrack-eyebrow"><i class="fab fa-spotify" aria-hidden="true"></i> MY LISTENING CORNER</div>
+                    <h3 class="soundtrack-title">A little rhythm behind the code.</h3>
+                    <p class="soundtrack-description">A personal collection of tracks I enjoy — for focus, a change of pace, or simply slowing down after a busy day.</p>
+                    <div class="soundtrack-meta" aria-label="Playlist details"><span>PERSONAL PLAYLIST</span><span>UPDATED ON SPOTIFY</span></div>
+                    <a class="spotify-link" href="https://open.spotify.com/playlist/7kJ43dz4QxYXvMu3Hp4GUA" target="_blank" rel="noopener noreferrer"><i class="fab fa-spotify" aria-hidden="true"></i> Open in Spotify <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+                <div>
+                    <div class="spotify-frame-wrap">
+                        <iframe class="spotify-frame" title="Spotify playlist — Kha's soundtrack" src="https://open.spotify.com/embed/playlist/7kJ43dz4QxYXvMu3Hp4GUA?utm_source=generator&amp;theme=0" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+                    <p class="soundtrack-note">Manage the tracks on Spotify and this player will reflect playlist updates automatically. Playback is controlled by Spotify.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- Guestbook is temporarily visible for end-to-end testing. -->
+    <section id="guestbook" class="py-16 relative" aria-labelledby="guestbook-title">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-kicker">A SMALL CORNER FOR VISITORS</div>
+            <h2 id="guestbook-title" class="text-3xl font-bold text-center mb-4 text-cyan-400">GUESTBOOK</h2>
+            <p class="text-gray-400 text-center max-w-2xl mx-auto mb-8">Leave a short note. Messages are reviewed before they appear publicly.</p>
+            <div class="glass-card rounded-xl p-6 md:p-8 section-hover-card">
+                <form id="guestbook-form" class="space-y-4" novalidate>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <label class="block text-sm text-gray-300">Name
+                            <input id="guestbook-name" name="name" maxlength="60" required autocomplete="name" class="mt-2 w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white" />
+                        </label>
+                        <label class="block text-sm text-gray-300">Email (optional, private)
+                            <input id="guestbook-email" name="email" type="email" maxlength="120" autocomplete="email" class="mt-2 w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white" />
+                        </label>
+                    </div>
+                    <label class="block text-sm text-gray-300">Message
+                        <textarea id="guestbook-message" name="message" maxlength="1000" minlength="3" required rows="4" class="mt-2 w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white"></textarea>
+                    </label>
+                    <div class="absolute -left-[10000px]" aria-hidden="true">
+                        <label>Leave this field empty<input id="guestbook-website" name="website" tabindex="-1" autocomplete="off" /></label>
+                    </div>
+                    <div id="guestbook-turnstile"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                        <button id="guestbook-submit" type="submit" class="rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-6 py-3 disabled:opacity-50">Send for review</button>
+                        <p id="guestbook-status" class="text-sm text-gray-400" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
+            </div>
+            <div id="guestbook-messages" class="mt-8 space-y-4" aria-live="polite"></div>
+        </div>
+    </section>
+
+
+    <button id="portfolio-like" class="floating-appreciation" type="button"
+        aria-label="Appreciate this portfolio" title="Send an appreciation" aria-describedby="appreciation-hint">
+        <i class="far fa-heart" aria-hidden="true"></i>
+        <span id="appreciation-hint" class="floating-appreciation-hint">Appreciate</span>
+    </button>
+
+    <footer class="bg-gray-900/80 text-gray-400 py-8 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <span class="text-xl font-bold text-cyan-400">RAINEE's SPACE</span>
+                </div>
+
+                <div id="contact" class="flex space-x-6">
+                    <p class="text-l text-cyan-400">Let's collaborate </p>
+                    
+                    <a href="https://www.linkedin.com/in/kha-phan/" class="hover:text-cyan-400 transition">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com/kha-phan" class="hover:text-cyan-400 transition">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    
+                </div>
+            </div>
+        </div>
+    
+
+
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+
+        // Reading progress and active section navigation.
+        const readingProgress = document.getElementById('reading-progress');
+        const updateReadingProgress = () => {
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            readingProgress.style.width = (scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0) + '%';
+        };
+        window.addEventListener('scroll', updateReadingProgress, { passive: true });
+        updateReadingProgress();
+        const navTargets = [...document.querySelectorAll('nav a[href^="#"]')]
+            .map(link => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+            .filter(item => item.section);
+        if ('IntersectionObserver' in window) {
+            const sectionObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    navTargets.forEach(({link,section}) => {
+                        if (section === entry.target) link.setAttribute('aria-current','location');
+                        else link.removeAttribute('aria-current');
+                    });
+                });
+            }, { rootMargin:'-25% 0px -65% 0px' });
+            [...new Set(navTargets.map(item => item.section))].forEach(section => sectionObserver.observe(section));
+        }
+
+        // Animation on scroll
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.animate-fade-in');
+
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+
+        // Spotify handles playback through its embedded player.
+
+        // Random meteors
+        function createMeteor() {
+            const meteor = document.createElement('div');
+            meteor.className = 'meteor';
+
+            // Random position and delay
+            const top = Math.random() * 100;
+            const left = Math.random() * 100 + 100; // Start off screen to the right
+            const delay = Math.random() * 10;
+
+            meteor.style.top = `${top}%`;
+            meteor.style.left = `${left}%`;
+            meteor.style.animationDelay = `${delay}s`;
+
+            document.querySelector('.space-bg').appendChild(meteor);
+
+            // Remove after animation completes
+            setTimeout(() => {
+                meteor.remove();
+            }, 3000);
+        }
+
+        // Create meteors periodically
+        setInterval(createMeteor, 3000);
+
+
+        // Initial meteors
+<!--        for (let i = 0; i < 5; i++) {-->
+<!--            setTimeout(createMeteor, i * 800);-->
+<!--        }-->
+    </script>
+    <script src="assets/js/hero-motion.js" defer></script>
+    <script src="assets/js/skill-motion.js" defer></script>
+    <script src="assets/js/engagement.js" defer></script>
+    <script src="assets/js/guestbook.js" defer></script>
+</body>
+</html>
